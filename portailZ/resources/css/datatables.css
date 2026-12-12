@@ -1,0 +1,179 @@
+.dt-layout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.dt-layout-cell {
+    display: flex;
+    align-items: center;
+}
+
+.dt-info {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.dt-length select {
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    background-color: #ffffff;
+    color: #374151;
+    outline: none;
+    margin-right: 0.25rem;
+}
+
+/*Header */
+
+.dataTable thead th {
+    padding: 0.75rem 1.5rem;
+    text-align: start;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.dataTable thead th:last-child {
+    text-align: center;
+}
+
+.dataTable tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.15s ease;
+}
+
+.dataTable tbody tr :hover {
+    background-color: #f9fafb;
+}
+
+.dataTable tbody td {
+    padding: 1rem 1.5rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+.dataTable tbody td :last-child {
+    text-align: center;
+}
+
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    color: #2563eb;
+    background: transparent;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: color 0.15s ease;
+}
+
+.btn-edit:hover {
+    color: #1e40af;
+}
+
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    color: #dc2626;
+    background: transparent;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: color 0.15s ease;
+}
+
+.btn-delete:hover {
+    color: #991b1b;
+}
+
+.dt-action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.dt-processing {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+div.dt-processing > div:last-child > div {
+
+    background: #581c87;
+}
+
+.dt-paging nav {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 4px !important;
+}
+
+.dt-paging nav button.dt-paging-button {
+    all: unset !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    box-sizing: border-box !important;
+    line-height: 1!important;
+}
+
+.dt-paging nav button.dt-paging-button.current,.dt-paging nav button.dt-paging-button.current:hover {
+    border-color: #581d74 !important;
+    color: #581d74 !important;
+    font-weight: 600 !important;
+}
+
+.dt-paging nav button.dt-paging-button.disabled,.dt-paging nav button.dt-paging-button.disabled:hover {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    background: #f9fafb !important;
+    color: #9ca3af !important;
+    border-color: #d1d5db !important;
+}
+
+.dt-paging nav .ellipsis {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 8px !important;
+    font-size: 0.875rem !important;
+    color: #374151 !important;
+}
+
+
+
+

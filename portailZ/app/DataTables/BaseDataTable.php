@@ -1,4 +1,5 @@
 <?php
+namespace App\DataTables;
 
 use Illuminate\Support\Str;
 use Yajra\DataTables\Html\Column;
