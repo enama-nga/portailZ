@@ -1,45 +1,85 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
-        <div class="bg-white shadow-sm rounded-lg p-6">
-            <h1 class="text-2xl font-semibold mb-4">{{ __('Environments') }}</h1>
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200" id="environments-table">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                {{ __('Name') }}
-                            </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                {{ __('Description') }}
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach ($environments as $environment)
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                    {{ $environment->name }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $environment->description }}
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+    <div>
+        <div class="flex flex-col">
+            <div class="-m-1.5 min-w-full inline-block align-middle">
+                <div
+                    class="bg-white border border-gray-200 rounded-xl shadow-2xs p-6 dark:bg-neutral-800 dark:border-neutral-700">
+
+                    {{-- Header --}}
+                    <div
+                        class="pb-5 mb-5 border-b border-gray-200 dark:border-neutral-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800 dark:text-white">
+                                {{ __('Environments') }}
+                            </h2>
+                            <p class="text-sm text-gray-500 dark:text-neutral-400 mt-1">
+                                {{ __('Gestion des environnements') }}
+                            </p>
+                        </div>
+
+                        {{-- Create Button --}}
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                
+                            <button type="button" x-data @click="$dispatch('create-environment')"
+                                class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors">
+                                <x-fas-plus class="w-3.5 h-3.5" />
+                                {{ __('New') }}
+                            </button>
+                        </div>
+                    </div>
+ 
+
+                    {{-- DataTable --}}
+                    <div class="overflow-x-auto">
+                        {{ $dataTable->table(['class' => 'min-w-full divide-y divide-gray-200 dark:divide-neutral-700']) }}
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
-
 @endsection
+@push('scripts')
+    {{ $dataTable->scripts(attributes: ['type' => 'module']) }}
 
-    @push('scripts')
-        <script src="{{ asset('js/datatables.js') }}"></script>
-        <script>
-            $(document).ready(function() {
-                $('#environments-table').DataTable();
+    <script type="module">
+        document.addEventListener('livewire:init', function () {
+            Livewire.on('refresh-table', function () {
+                if (window.LaravelDataTables && window.LaravelDataTables['environmensTable']) {
+                    window.LaravelDataTables['environmensTable'].ajax.reload(null, false);
+                }
             });
-        </script>
-    @endpush
+        });
+
+        $(document).ready(function () {
+            // Recherche personnalisée avec délai (debounce 400ms)
+            let searchTimeout;
+            $('#table-search').on('input', function () {
+                clearTimeout(searchTimeout);
+                const query = this.value;
+                searchTimeout = setTimeout(function () {
+                    window.LaravelDataTables['environmensTable'].search(query).draw();
+                }, 400);
+            });
+
+            // Édition via Livewire
+            window.editRecord = function (id) {
+                Livewire.dispatch('editRecord', { id: id });
+            };
+
+            // Suppression via Modale Livewire
+            window.deleteRecord = function (id) {
+                Livewire.dispatch('openConfirmModal', {
+                    title: "{{ __('Confirm Deletion') }}",
+                    message: "{{ __('Are you sure you want to delete this record?') }}",
+                    dispatchEvent: 'deleteRecord',
+                    dispatchParams: { id: id },
+                    confirmLabel: "{{ __('Confirm') }}",
+                    variant: 'danger'
+                });
+            };
+        });
+    </script>
+@endpush

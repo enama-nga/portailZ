@@ -32,10 +32,10 @@ class EnvironmentDataTable extends BaseDataTable
             ->select(['id', 'name', 'description', 'created_at']);
     }
 
-    public function html(): HtmlBuilder
+    /*public function html(): HtmlBuilder
     {
         return $this->builder()
-            ->setTableId('environment-table')
+            ->setTableId('environmensTable')
             ->columns($this->getColumns())
             ->ajax([
                 'url' => secure_url(route('environments.index', [], false)),
@@ -44,6 +44,16 @@ class EnvironmentDataTable extends BaseDataTable
             ->minifiedAjax()
             ->orderBy(1)
             ->parameters($this->defaultParameters());
+    }*/
+
+    public function html(): HtmlBuilder
+    {
+         return $this->builder()
+        ->setTableId('environmensTable')
+        ->columns($this->getColumns())
+        ->minifiedAjax()
+        ->orderBy(1)
+        ->parameters($this->defaultParameters());
     }
 
     public function getColumns(): array

@@ -1,3 +1,5 @@
+
+@php use App\Models\Environment; @endphp
 <nav class="bg-emerald-700 border-b border-emerald-800 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">

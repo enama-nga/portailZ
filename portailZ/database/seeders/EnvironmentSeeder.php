@@ -9,7 +9,7 @@ class EnvironmentSeeder extends Seeder
 {
     public function run(): void
     {
-        $environments = [
+        $baseEnvironments = [
             ['name' => 'Production', 'description' => 'Environnement principal de diffusion officielle des données de l\'INS.'],
             ['name' => 'Pré-production (Staging)', 'description' => 'Validation finale des jeux de données avant publication publique.'],
             ['name' => 'Développement', 'description' => 'Environnement interne dédié aux tests techniques et intégrations API.'],
@@ -22,10 +22,23 @@ class EnvironmentSeeder extends Seeder
             ['name' => 'Statistiques Régionales & Sectorielles', 'description' => 'Données désagrégées par région (Centre, Littoral, Nord, etc.).'],
         ];
 
-        foreach ($environments as $environment) {
+        foreach ($baseEnvironments as $environment) {
             Environment::firstOrCreate(
                 ['name' => $environment['name']],
                 ['description' => $environment['description']]
+            );
+        }
+
+        $regions = ['Adamaoua', 'Centre', 'Est', 'Extrême-Nord', 'Littoral', 'Nord', 'Nord-Ouest', 'Ouest', 'Sud', 'Sud-Ouest'];
+        $domains = ['Démographie', 'Santé', 'Éducation', 'Agriculture', 'Emploi', 'Transport', 'Énergie', 'Tourisme', 'Industrie'];
+
+        for ($i = 11; $i <= 100; $i++) {
+            $region = $regions[$i % count($regions)];
+            $domain = $domains[$i % count($domains)];
+
+            Environment::firstOrCreate(
+                ['name' => sprintf('Base %s - %s #%03d', $domain, $region, $i)],
+                ['description' => "Jeu de données statistiques ({$domain}) pour la région {$region} - Lot n°{$i}."]
             );
         }
     }

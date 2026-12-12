@@ -22,7 +22,8 @@
 
     @include('layouts.footer')
 
-    @livewireScripts
+     @livewireScripts
+    @stack('scripts')
 
 </body>
 

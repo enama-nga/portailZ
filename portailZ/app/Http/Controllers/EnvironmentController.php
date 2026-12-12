@@ -10,7 +10,7 @@ class EnvironmentController extends Controller
 {
     public function index(EnvironmentDataTable $dataTable)
     {
-        $environments = Environment::all();
-        return $dataTable->render('environments.index', compact('environments'));
+        //$environments = Environment::all();
+        return $dataTable->render('environments.index');
     }
 }

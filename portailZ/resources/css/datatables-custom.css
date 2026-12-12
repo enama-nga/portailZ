@@ -1,0 +1,206 @@
+/* ==========================================================================
+   DataTables 2.x & Boutons d'actions - Thème Preline UI (Tailwind CSS v4)
+   ========================================================================== */
+
+/* Conteneur principal */
+.dt-container {
+    @apply w-full text-sm text-gray-800 dark:text-neutral-200;
+}
+
+/* Lignes de contrôle (Haut et Bas) */
+.dt-container .dt-layout-row {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-3;
+}
+
+/* Conteneur du tableau avec bordure arrondie */
+.dt-container .dt-layout-cell.dt-layout-full {
+    @apply relative w-full overflow-x-auto border border-gray-200 rounded-xl shadow-2xs dark:border-neutral-700;
+}
+
+/* Sélecteur d'entrées (.dt-length) & Recherche (.dt-search) */
+.dt-container .dt-length,
+.dt-container .dt-search {
+    @apply flex items-center gap-2 text-xs font-medium text-gray-600 dark:text-neutral-400;
+}
+
+.dt-container .dt-input {
+    @apply py-2 px-3 border border-gray-200 rounded-lg text-sm bg-white text-gray-800
+           focus:border-emerald-600 focus:ring-emerald-600
+           dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300;
+}
+
+.dt-container .dt-length .dt-input {
+    @apply pe-8 cursor-pointer;
+}
+
+/* Indicateur de chargement (.dt-processing) */
+.dt-container .dt-processing {
+    @apply absolute! inset-0! z-20 flex items-center justify-center bg-white/75 backdrop-blur-xs
+           text-sm font-semibold text-emerald-700 dark:bg-neutral-900/75 dark:text-emerald-400;
+}
+
+/* Tableau, En-têtes et Lignes */
+table.dataTable {
+    @apply min-w-full! divide-y divide-gray-200 dark:divide-neutral-700 border-collapse!;
+}
+
+table.dataTable thead {
+    @apply bg-emerald-50/70 dark:bg-neutral-800;
+}
+
+table.dataTable thead th {
+    @apply px-5! py-3.5! text-start! text-xs font-semibold uppercase tracking-wider text-emerald-900
+           border-b! border-gray-200! dark:text-neutral-300 dark:border-neutral-700!;
+}
+
+table.dataTable tbody {
+    @apply divide-y divide-gray-200 bg-white dark:divide-neutral-700 dark:bg-neutral-900;
+}
+
+table.dataTable tbody tr {
+    @apply hover:bg-emerald-50/40 transition-colors dark:hover:bg-neutral-800/60;
+}
+
+table.dataTable tbody td {
+    @apply px-5! py-3.5! text-sm text-gray-700 dark:text-neutral-200 border-b! border-gray-100! dark:border-neutral-800!;
+}
+
+/* Correction de la classe whitespace-nowrap */
+.withespace-nowrap,
+.whitespace-nowrap {
+    @apply whitespace-nowrap;
+}
+
+/* ==========================================================================
+   Stylisation de vos boutons d'actions (.btn-group-wrapper & .btn)
+   ========================================================================== */
+.btn-group-wrapper {
+    @apply inline-flex items-center gap-1.5;
+}
+
+.btn-group-wrapper .btn {
+    @apply inline-flex items-center gap-1.5 py-1.5 px-2.5 text-xs font-medium rounded-lg
+           shadow-2xs transition-colors cursor-pointer focus:outline-hidden;
+}
+
+.btn-group-wrapper .d-inline-block {
+    @apply inline-block shrink-0;
+}
+
+.btn-group-wrapper .btn-info {
+    @apply bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600;
+}
+
+.btn-group-wrapper .btn[onclick^="editRecord"] {
+    @apply bg-amber-500 text-white hover:bg-amber-600;
+}
+
+.btn-group-wrapper .btn[onclick^="deleteRecord"] {
+    @apply bg-red-600 text-white hover:bg-red-700;
+}
+
+.btn-group-wrapper .btn[onclick^="auditRecord"] {
+    @apply bg-sky-600 text-white hover:bg-sky-700;
+}
+
+/* ==========================================================================
+   Info et Pagination (.dt-info & .dt-paging)
+   ========================================================================== */
+.dt-container .dt-info {
+    @apply text-xs text-gray-500 dark:text-neutral-400;
+}
+
+.dt-container .dt-paging {
+    @apply inline-flex items-center gap-1;
+}
+
+.dt-container .dt-paging .dt-paging-button {
+    @apply min-w-9! min-h-9! py-1.5! px-3! inline-flex! justify-center! items-center! text-xs! font-medium! rounded-lg!
+           border! border-gray-200! bg-white! text-gray-700! shadow-2xs! cursor-pointer!
+           hover:bg-gray-50! focus:outline-hidden!
+           dark:bg-neutral-900! dark:border-neutral-700! dark:text-neutral-300! dark:hover:bg-neutral-800!;
+}
+
+.dt-container .dt-paging .dt-paging-button.current {
+    @apply bg-emerald-700! border-emerald-700! text-white! hover:bg-emerald-800!
+           dark:bg-emerald-600! dark:border-emerald-600!;
+}
+
+.dt-container .dt-paging .dt-paging-button.disabled {
+    @apply opacity-40! pointer-events-none!;
+}
+
+/* ==========================================================================
+   Info et Pagination (.dt-info & .dt-paging) - DataTables 2.x
+   ========================================================================== */
+.dt-container .dt-info {
+    @apply text-xs font-medium text-gray-500 dark:text-neutral-400;
+}
+
+/* Conteneur global de la pagination */
+.dt-container .dt-paging,
+.dt-container .dt-paging nav {
+    @apply inline-flex! flex-wrap! items-center! gap-1.5!;
+}
+
+/* Style commun à tous les boutons (First, Previous, Numéros, Next, Last) */
+.dt-container .dt-paging .dt-paging-button {
+    @apply m-0! min-w-9! h-9! py-1.5! px-3! inline-flex! justify-center! items-center!
+           text-xs! font-medium! rounded-lg! border! border-gray-200!
+           bg-white! bg-none! text-gray-700! shadow-2xs! cursor-pointer!
+           transition-colors! select-none!
+           hover:bg-emerald-50! hover:border-emerald-200! hover:text-emerald-800!
+           focus:outline-hidden!
+           dark:bg-neutral-900! dark:border-neutral-700! dark:text-neutral-300! dark:hover:bg-neutral-800!;
+}
+
+/* Style distinctif pour First, Previous, Next, Last */
+.dt-container .dt-paging .dt-paging-button.first,
+.dt-container .dt-paging .dt-paging-button.previous,
+.dt-container .dt-paging .dt-paging-button.next,
+.dt-container .dt-paging .dt-paging-button.last {
+    @apply font-semibold! text-gray-600! bg-gray-50/80!
+           hover:bg-emerald-50! hover:text-emerald-800!
+           dark:bg-neutral-800! dark:text-neutral-300!;
+}
+
+/* Page active (.current) */
+.dt-container .dt-paging .dt-paging-button.current,
+.dt-container .dt-paging .dt-paging-button.current:hover {
+    @apply bg-emerald-700! bg-none! border-emerald-700! text-white! font-semibold!
+           shadow-xs! dark:bg-emerald-600! dark:border-emerald-600! dark:text-white!;
+}
+
+/* Boutons désactivés (.disabled) */
+.dt-container .dt-paging .dt-paging-button.disabled,
+.dt-container .dt-paging .dt-paging-button.disabled:hover {
+    @apply opacity-40! bg-gray-50! text-gray-400! border-gray-200!
+           pointer-events-none! cursor-not-allowed!
+           dark:bg-neutral-900! dark:text-neutral-600! dark:border-neutral-800!;
+}
+
+/* Points de suspension (...) */
+.dt-container .dt-paging .ellipsis {
+    @apply px-2! text-gray-400! select-none!;
+}
+
+/* Style commun à tous les boutons (First, Previous, Numéros, Next, Last) */
+.dt-container .dt-paging .dt-paging-button {
+    @apply m-0! w-auto! min-w-9! h-9! py-1.5! px-3! inline-flex! justify-center! items-center!
+           whitespace-nowrap! text-xs! font-medium! rounded-lg! border! border-gray-200!
+           bg-white! bg-none! text-gray-700! shadow-2xs! cursor-pointer!
+           transition-colors! select-none!
+           hover:bg-emerald-50! hover:border-emerald-200! hover:text-emerald-800!
+           focus:outline-hidden!
+           dark:bg-neutral-900! dark:border-neutral-700! dark:text-neutral-300! dark:hover:bg-neutral-800!;
+}
+
+/* Largeur auto et padding renforcé pour First, Previous, Next, Last */
+.dt-container .dt-paging .dt-paging-button.first,
+.dt-container .dt-paging .dt-paging-button.previous,
+.dt-container .dt-paging .dt-paging-button.next,
+.dt-container .dt-paging .dt-paging-button.last {
+    @apply w-auto! px-3.5! font-semibold! text-gray-600! bg-gray-50/80!
+           hover:bg-emerald-50! hover:text-emerald-800!
+           dark:bg-neutral-800! dark:text-neutral-300!;
+}

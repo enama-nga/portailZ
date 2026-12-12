@@ -1,4 +1,5 @@
 <?php
+
 namespace App\DataTables;
 
 use Illuminate\Support\Str;
@@ -12,31 +13,28 @@ abstract class BaseDataTable extends DataTable
     protected string $trClass = '';
 
     protected function defaultParameters(): array
-    {
-        return [
-            'processing' => true,
-            'serverSide' => true,
-            'pageLength' => 25,
-            'lengthMenu' => [[10, 25, 50, 100], [10, 25, 50, 100]],
-            'language' => [
-                'info' => __('Showing _START_ to _END_ of _TOTAL_ entries'),
-                'infoEmpty' => __('Showing 0 to 0 of 0 entries'),
-                'infoFiltered' => __('(filtered from _MAX_ total entries)'),
-                'lengthMenu' => __('Show _MENU_ entries'),
-                'zeroRecords' => __('No matching records found'),
-                'processing' => __('Processing...'),
-                'paginate' => [
-                    'first' => __('First'),
-                    'last' => __('Last'),
-                    'next' => __('Next'),
-                    'previous' => __('Previous'),
-                ],
+{
+    return [
+        'processing' => true,
+        'serverSide' => true,
+        'pageLength' => 25,
+        'lengthMenu' => [[10, 25, 50, 100], [10, 25, 50, 100]],
+        'language' => [
+            'info' => __('Showing _START_ to _END_ of _TOTAL_ entries'),
+            'infoEmpty' => __('Showing 0 to 0 of 0 entries'),
+            'infoFiltered' => __('(filtered from _MAX_ total entries)'),
+            'lengthMenu' => __('Show _MENU_ entries'),
+            'zeroRecords' => __('No matching records found'),
+            'processing' => __('Processing...'),
+            'paginate' => [
+                'first' => __('First'),
+                'last' => __('Last'),
+                'next' => __('Next'),
+                'previous' => __('Previous'),
             ],
-            'createdRow' => 'function(row, data, dataIndex) {
-                $(row).addClass("' . $this->trClass . '");
-            }',
-        ];
-    }
+        ],
+    ];
+}
 
     protected function makeColumn(string $data, string $title, array $options = []): Column
     {
