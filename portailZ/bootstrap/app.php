@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+         // Redirige les visiteurs non connectés (middleware 'auth') vers /login
+        $middleware->redirectGuestsTo(fn () => route('login'));
+
+        // Redirige les utilisateurs déjà connectés (middleware 'guest') vers /
+        $middleware->redirectUsersTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

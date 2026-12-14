@@ -14,7 +14,7 @@ class HomeController extends Controller
     {
         $environments = Environment::latest()->get();
 
-        return view('layouts.app', compact('environments'));
+        return view('layouts.home', compact('environments'));
     }
 
     public function showLogin(): View

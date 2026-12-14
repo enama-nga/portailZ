@@ -21,15 +21,15 @@
 
                         {{-- Create Button --}}
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                
-                            <button type="button" x-data @click="$dispatch('create-environment')"
-                                class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors">
+
+                            <button type="button" onclick="Livewire.dispatch('createRecord')"
+                                class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors cursor-pointer">
                                 <x-fas-plus class="w-3.5 h-3.5" />
                                 {{ __('New') }}
                             </button>
                         </div>
                     </div>
- 
+
 
                     {{-- DataTable --}}
                     <div class="overflow-x-auto">
@@ -40,42 +40,48 @@
             </div>
         </div>
     </div>
+
+    @livewire('environment-form')
 @endsection
 @push('scripts')
     {{ $dataTable->scripts(attributes: ['type' => 'module']) }}
 
     <script type="module">
-        document.addEventListener('livewire:init', function () {
-            Livewire.on('refresh-table', function () {
+        document.addEventListener('livewire:init', function() {
+            Livewire.on('refresh-table', function() {
                 if (window.LaravelDataTables && window.LaravelDataTables['environmensTable']) {
                     window.LaravelDataTables['environmensTable'].ajax.reload(null, false);
                 }
             });
         });
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Recherche personnalisée avec délai (debounce 400ms)
             let searchTimeout;
-            $('#table-search').on('input', function () {
+            $('#table-search').on('input', function() {
                 clearTimeout(searchTimeout);
                 const query = this.value;
-                searchTimeout = setTimeout(function () {
+                searchTimeout = setTimeout(function() {
                     window.LaravelDataTables['environmensTable'].search(query).draw();
                 }, 400);
             });
 
             // Édition via Livewire
-            window.editRecord = function (id) {
-                Livewire.dispatch('editRecord', { id: id });
+            window.editRecord = function(id) {
+                Livewire.dispatch('editRecord', {
+                    id: id
+                });
             };
 
             // Suppression via Modale Livewire
-            window.deleteRecord = function (id) {
+            window.deleteRecord = function(id) {
                 Livewire.dispatch('openConfirmModal', {
                     title: "{{ __('Confirm Deletion') }}",
                     message: "{{ __('Are you sure you want to delete this record?') }}",
                     dispatchEvent: 'deleteRecord',
-                    dispatchParams: { id: id },
+                    dispatchParams: {
+                        id: id
+                    },
                     confirmLabel: "{{ __('Confirm') }}",
                     variant: 'danger'
                 });
