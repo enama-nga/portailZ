@@ -20,13 +20,13 @@
                         </div>
 
                         {{-- Create Button --}}
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        {{--<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <button type="button" onclick="Livewire.dispatch('createRecord')"
                                 class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors cursor-pointer">
                                 <x-fas-plus class="w-3.5 h-3.5" />
                                 {{ __('New') }}
                             </button>
-                        </div>
+                        </div>--}}
                     </div>
 
                     {{-- DataTable --}}
