@@ -155,24 +155,6 @@
                             @enderror
                     </div>
 
-                    <!-- Champ Lang -->
-                    <div>
-                        <label for="user-lang" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Lang') }}
-                        </label>
-                        <input type="text"
-                               id="user-lang"
-                               wire:model="lang"
-                               placeholder="{{ __('Enter lang...') }}"
-                               @class([
-                                   'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
-                                   'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('lang'),
-                                   'border-2 border-red-500 focus:border-red-600 focus:ring-red-600/20' => $errors->has('lang'),
-                               ])>
-                        @error('lang')
-                            <p class="text-xs font-medium text-red-600 mt-1.5">{{ $message }}</p>
-                        @enderror
-                    </div>
                 </div>
 
                 <!-- Pied de la modale (Boutons) -->

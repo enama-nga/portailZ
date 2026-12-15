@@ -12,9 +12,7 @@ class HomeController extends Controller
 {
    public function index(): View
     {
-        $environments = Environment::latest()->get();
-
-        return view('layouts.home', compact('environments'));
+        return view('layouts.home');
     }
 
     public function showLogin(): View

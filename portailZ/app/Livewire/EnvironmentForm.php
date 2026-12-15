@@ -6,7 +6,6 @@ use App\Http\Requests\EnvironmentRequest;
 use App\Livewire\Concerns\WithToast;
 use App\Models\Environment;
 use Exception;
-use Illuminate\Validation\Rule;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Illuminate\Validation\ValidationException;

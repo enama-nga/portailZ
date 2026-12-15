@@ -48,11 +48,6 @@ class UserRequest extends FormRequest
                 'string',
                 'max:1000',
             ],
-            'lang' => [
-                'required',
-                'string',
-                'max:1000',
-            ],
         ];
     }
 

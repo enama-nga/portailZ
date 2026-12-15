@@ -17,7 +17,7 @@ class UserDataTable extends BaseDataTable
             ->editColumn('partenaire', fn($row) => $row->partenaireName->nom ?? '')
             ->editColumn('active', fn($row) => $row->active ?? '')
             ->editColumn('role', fn($row) => $row->roleName->nom ?? '')
-            ->editColumn('lang', fn($row) => match ((int) $row->lang) {
+            ->editColumn('lang', fn($row) => match ((int) $row->lang?? 1) {
                 1 => 'Fr',
                 2 => 'ENG',
                 default => '',
