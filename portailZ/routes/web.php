@@ -32,6 +32,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/data', [DataController::class, 'index'])->name('data.index');
     Route::get('/data/create', [DataController::class, 'create'])->name('data.create');
     Route::post('/data', [DataController::class, 'store'])->name('data.store');
+    Route::get('/data/{data}', [DataController::class, 'show'])->name('data.show');
+    Route::put('/data/{data}', [DataController::class, 'update'])->name('data.update');
+    Route::delete('/data/{data}', [DataController::class, 'destroy'])->name('data.destroy');
+    Route::get('/data/{data}/download', [DataController::class, 'download'])->name('data.download');
+    Route::patch('/data/{data}/status', [DataController::class, 'updateStatus'])->name('data.status');
 });
 
 

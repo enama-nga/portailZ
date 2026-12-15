@@ -1,3 +1,6 @@
+@php
+    $isIngestionActive = request()->routeIs('data.*');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -99,15 +102,13 @@
                 </a>
 
                 <!-- Menu Ingestion avec sous-menus (Dépôts, Liste des dépôts) -->
-                <div x-data="{ openIngestion: {{ request()->routeIs('depots.*') ? 'true' : 'false' }} }" class="space-y-1">
+                <div x-data="{ openIngestion: @js($isIngestionActive) }" class="space-y-1">
                     <button type="button"
                         @click="if (collapsed) { collapsed = false; openIngestion = true; } else { openIngestion = !openIngestion; }"
                         @class([
                             'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer',
-                            'bg-emerald-50 text-emerald-800 dark:bg-neutral-700 dark:text-white' => request()->routeIs(
-                                'depots.*'),
-                            'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
-                                'depots.*'),
+                            'bg-emerald-50 text-emerald-800 font-semibold dark:bg-neutral-700 dark:text-white' => $isIngestionActive,
+                            'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !$isIngestionActive,
                         ]) title="{{ __('Ingestion') }}">
                         <div class="flex items-center gap-3 min-w-0">
                             <x-fas-file-import class="size-4 shrink-0" />
@@ -123,14 +124,13 @@
 
                     <!-- Sous-menus -->
                     <div x-show="openIngestion && !collapsed" x-transition class="ps-6 space-y-1"
-                        style="display: none;">
+                        @if (!$isIngestionActive) style="display: none;" @endif>
 
                         <!-- Sous-menu : Dépôts -->
                         <a href="{{ Route::has('data.create') ? route('data.create') : '#' }}"
                             @class([
                                 'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-                                'bg-emerald-700 text-white shadow-2xs' => request()->routeIs(
-                                    'data.create'),
+                                'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('data.create'),
                                 'text-gray-600 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-400 dark:hover:bg-neutral-700' => !request()->routeIs(
                                     'data.create'),
                             ])>
@@ -143,50 +143,53 @@
                             @class([
                                 'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                                 'bg-emerald-700 text-white shadow-2xs' => request()->routeIs(
-                                    'data.index'),
+                                    'data.index',
+                                    'data.show'),
                                 'text-gray-600 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-400 dark:hover:bg-neutral-700' => !request()->routeIs(
-                                    'data.index'),
+                                    'data.index',
+                                    'data.show'),
                             ])>
                             <x-fas-list class="size-3.5 shrink-0" />
                             <span class="truncate">{{ __('Liste des dépôts') }}</span>
                         </a>
                     </div>
                 </div>
+                @if (Auth::user()->hasRole(['admin', 'manager']))
+                    <!-- Partenaires -->
+                    <a href="{{ route('partenaires.index') }}" @class([
+                        'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                        'bg-emerald-700 text-white shadow-2xs' => request()->routeIs(
+                            'partenaires.*'),
+                        'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                            'partenaires.*'),
+                    ])
+                        title="{{ __('Partenaires') }}">
+                        <x-fas-handshake class="size-4 shrink-0" />
+                        <span x-show="!collapsed" class="truncate">{{ __('Partenaires') }}</span>
+                    </a>
 
-                <!-- Partenaires -->
-                <a href="{{ route('partenaires.index') }}" @class([
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    'bg-emerald-700 text-white shadow-2xs' => request()->routeIs(
-                        'partenaires.*'),
-                    'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
-                        'partenaires.*'),
-                ])
-                    title="{{ __('Partenaires') }}">
-                    <x-fas-handshake class="size-4 shrink-0" />
-                    <span x-show="!collapsed" class="truncate">{{ __('Partenaires') }}</span>
-                </a>
+                    <!-- Utilisateurs -->
+                    <a href="{{ route('users.index') }}" @class([
+                        'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                        'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('users.*'),
+                        'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                            'users.*'),
+                    ]) title="{{ __('Users') }}">
+                        <x-fas-users class="size-4 shrink-0" />
+                        <span x-show="!collapsed" class="truncate">{{ __('Users') }}</span>
+                    </a>
 
-                <!-- Utilisateurs -->
-                <a href="{{ route('users.index') }}" @class([
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('users.*'),
-                    'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
-                        'users.*'),
-                ]) title="{{ __('Users') }}">
-                    <x-fas-users class="size-4 shrink-0" />
-                    <span x-show="!collapsed" class="truncate">{{ __('Users') }}</span>
-                </a>
-
-                <!-- Rôles -->
-                <a href="{{ route('roles.index') }}" @class([
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('roles.*'),
-                    'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
-                        'roles.*'),
-                ]) title="{{ __('Roles') }}">
-                    <x-fas-user-shield class="size-4 shrink-0" />
-                    <span x-show="!collapsed" class="truncate">{{ __('Roles') }}</span>
-                </a>
+                    <!-- Rôles -->
+                    <a href="{{ route('roles.index') }}" @class([
+                        'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                        'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('roles.*'),
+                        'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                            'roles.*'),
+                    ]) title="{{ __('Roles') }}">
+                        <x-fas-user-shield class="size-4 shrink-0" />
+                        <span x-show="!collapsed" class="truncate">{{ __('Roles') }}</span>
+                    </a>
+                @endif
             </div>
 
             <!-- Indicateur de largeur en bas de la sidebar -->

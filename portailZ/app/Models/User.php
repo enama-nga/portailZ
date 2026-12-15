@@ -57,4 +57,14 @@ class User extends Authenticatable
     {
         return $this->lang === self::LANG_EN ? 'en' : 'fr';
     }
+
+    public function hasRole(string|array $roles): bool
+    {
+        $userRole =  $this->roleName?->nom;
+
+        if (! $userRole) {
+            return false;
+        }
+        return in_array(strtolower($userRole), array_map('strtolower', (array) $roles), true);
+    }
 }

@@ -31,7 +31,37 @@
             <form method="POST" action="{{ route('data.store') }}" enctype="multipart/form-data">
                 @csrf
 
+
+
                 <div class="p-6 space-y-5">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Structure émettrice -->
+                        <div>
+                            <label for="data-sender_partenaire_id"
+                                class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
+                                {{ __('Structure émettrice') }}
+                            </label>
+                            <input type="text" id="data-sender_partenaire_id"
+                                value="{{ Auth::user()->partenaireName->nom ?? __('Non définie') }}" disabled
+                                class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
+                                <input type="hidden" name="partenaire_id" value="{{ Auth::user()->partenaireName->id}}">
+                        </div>
+
+                        <!-- Déposant -->
+                        <div>
+                            <label for="data-user_id"
+                                class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
+                                {{ __('Déposé par') }}
+                            </label>
+                            <input type="text" id="data-user_id"
+                                value="{{ Auth::user()->name }} ({{ Auth::user()->email }})" disabled
+                                class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
+                            <input type="hidden" name="user_id" value="{{ Auth::id() }}">
+                        </div>
+
+                    </div>
 
                     <!-- Ligne 1 : Référence & Période -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -93,47 +123,44 @@
                         @enderror
                     </div>
 
-                    <!-- Ligne 3 : Partenaire & Environnement -->
 
-                    <div>
-                        <label for="data-partenaire" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Partenaire émetteur') }} <span class="text-red-600">*</span>
-                        </label>
-                        <select id="data-partenaire" name="partenaire_id" required @class([
-                            'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
-                            'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has(
-                                'partenaire_id'),
-                            'border-2 border-red-500 focus:border-red-600 focus:ring-red-600/20' => $errors->has(
-                                'partenaire_id'),
-                        ])>
-                            <option value="">{{ __('-- Sélectionner un partenaire --') }}</option>
-                            @foreach ($partenaires as $partenaire)
-                                <option value="{{ $partenaire->id }}" @selected(old('partenaire_id', Auth::user()->partenaire) == $partenaire->id)>
-                                    {{ $partenaire->nom }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('partenaire_id')
-                            <p class="text-xs font-medium text-red-600 mt-1.5">{{ $message }}</p>
-                        @enderror
-                    </div>
 
-                    <!-- Ligne 4 : Fichier à téléverser -->
-                    <div>
-                        <label for="data-fichier" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Fichier de données (CSV, XLSX, JSON)') }} <span class="text-red-600">*</span>
+                    <div x-data="{ files: [] }">
+                        <label for="data-fichiers" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
+                            {{ __('Fichiers de données (CSV, XLSX, JSON)') }} <span class="text-red-600">*</span>
                         </label>
-                        <input type="file" id="data-fichier" name="fichier" accept=".csv,.txt,.xlsx,.xls,.json" required
+                        <input type="file" id="data-fichiers" name="fichiers[]" multiple
+                            accept=".csv,.txt,.xlsx,.xls,.json" required @change="files = Array.from($event.target.files)"
                             @class([
                                 'block w-full text-sm text-gray-700 bg-white rounded-lg cursor-pointer file:me-4 file:py-2.5 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:bg-neutral-900 dark:text-neutral-300',
-                                'border border-gray-300 focus:border-emerald-600 dark:border-neutral-600' => !$errors->has(
-                                    'fichier'),
-                                'border-2 border-red-500' => $errors->has('fichier'),
+                                'border border-gray-300 focus:border-emerald-600 dark:border-neutral-600' =>
+                                    !$errors->has('fichiers') && !$errors->has('fichiers.*'),
+                                'border-2 border-red-500' =>
+                                    $errors->has('fichiers') || $errors->has('fichiers.*'),
                             ])>
+
                         <p class="text-xs text-gray-500 mt-1.5">
-                            {{ __('Formats acceptés : CSV, Excel (.xlsx, .xls), JSON — Taille maximale : 20 Mo.') }}
+                            {{ __('Formats acceptés : CSV, Excel (.xlsx, .xls), JSON — Vous pouvez sélectionner plusieurs fichiers (Max : 20 Mo par fichier).') }}
                         </p>
-                        @error('fichier')
+
+                        <!-- Liste des fichiers sélectionnés -->
+                        <template x-if="files.length > 0">
+                            <ul
+                                class="mt-2.5 space-y-1 text-xs text-gray-700 dark:text-neutral-300 bg-gray-50 dark:bg-neutral-900/60 p-3 rounded-lg border border-gray-200 dark:border-neutral-700">
+                                <template x-for="(file, index) in files" :key="index">
+                                    <li class="flex items-center justify-between">
+                                        <span class="truncate font-medium" x-text="file.name"></span>
+                                        <span class="text-gray-400 ms-2 shrink-0"
+                                            x-text="(file.size / 1024).toFixed(1) + ' Ko'"></span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+
+                        @error('fichiers')
+                            <p class="text-xs font-medium text-red-600 mt-1.5">{{ $message }}</p>
+                        @enderror
+                        @error('fichiers.*')
                             <p class="text-xs font-medium text-red-600 mt-1.5">{{ $message }}</p>
                         @enderror
                     </div>
@@ -158,16 +185,6 @@
                         @enderror
                     </div>
 
-                    <!-- Ligne 6 : Déposant (Utilisateur connecté) -->
-                    <div>
-                        <label for="data-user_id" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Déposé par') }}
-                        </label>
-                        <input type="text" id="data-user_id"
-                            value="{{ Auth::user()->name }} ({{ Auth::user()->email }})" disabled
-                            class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
-                        <input type="hidden" name="user_id" value="{{ Auth::id() }}">
-                    </div>
 
                 </div>
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\DataTables\DataDataTable;
 use App\Models\Environment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -10,10 +11,13 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-   public function index(): View
+       public function index(DataDataTable $dataTable)
     {
-        return view('layouts.home');
+        $dataTable->onlyPublished = true;
+
+        return $dataTable->render('layouts.home');
     }
+
 
     public function showLogin(): View
     {

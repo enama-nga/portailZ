@@ -4,7 +4,7 @@
             &copy; {{ date('Y') }} <span class="font-semibold text-white">INS Cameroun - Portail Z</span>. {{ __('All rights reserved.') }}
         </p>
         <div class="flex space-x-6 text-sm text-emerald-100">
-            <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('Home') }}</a>
+            <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('Accueil') }}</a>
             <a href="#" class="hover:text-white transition-colors">{{ __('Privacy Policy') }}</a>
         </div>
     </div>
