@@ -10,7 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 
-    <title>@yield('title', 'Portail Z - INS Cameroun')</title>
+    <title>@yield('title',  __('main.default_title'))</title>
 
     @vite(['resources/css/app.css', 'resources/css/datatables.css', 'resources/js/app.js'])
     @livewireStyles
@@ -77,11 +77,11 @@
                     class="flex items-center justify-between pb-2 mb-2 border-b border-gray-100 dark:border-neutral-700">
                     <span x-show="!collapsed"
                         class="px-2 text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-neutral-500 truncate">
-                        {{ __('Navigation') }}
+                        {{ __('main.navigation') }}
                     </span>
                     <button type="button" @click="toggleCollapse()"
                         class="p-1.5 rounded-lg text-gray-500 hover:bg-emerald-50 hover:text-emerald-700 dark:text-neutral-400 dark:hover:bg-neutral-700 ms-auto cursor-pointer"
-                        title="{{ __('Réduire / Agrandir le menu') }}">
+                        title="{{ __('main.toggle_sidebar') }}">
                         <svg class="size-4 transition-transform duration-200" :class="{ 'rotate-180': collapsed }"
                             xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -96,9 +96,9 @@
                     'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('home'),
                     'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
                         'home'),
-                ]) title="{{ __('Accueil') }}">
+                ]) title="{{ __('main.home') }}">
                     <x-fas-home class="size-4 shrink-0" />
-                    <span x-show="!collapsed" class="truncate">{{ __('Accueil') }}</span>
+                    <span x-show="!collapsed" class="truncate">{{ __('main.home') }}</span>
                 </a>
 
                 <!-- Menu Ingestion avec sous-menus (Dépôts, Liste des dépôts) -->
@@ -109,10 +109,10 @@
                             'w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer',
                             'bg-emerald-50 text-emerald-800 font-semibold dark:bg-neutral-700 dark:text-white' => $isIngestionActive,
                             'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !$isIngestionActive,
-                        ]) title="{{ __('Ingestion') }}">
+                        ]) title="{{ __('main.ingestion') }}">
                         <div class="flex items-center gap-3 min-w-0">
                             <x-fas-file-import class="size-4 shrink-0" />
-                            <span x-show="!collapsed" class="truncate">{{ __('Ingestion') }}</span>
+                            <span x-show="!collapsed" class="truncate">{{ __('main.ingestion') }}</span>
                         </div>
                         <svg x-show="!collapsed" :class="{ 'rotate-180': openIngestion }"
                             class="size-4 shrink-0 transition-transform duration-200" xmlns="http://w3.org"
@@ -135,7 +135,7 @@
                                     'data.create'),
                             ])>
                             <x-fas-cloud-upload-alt class="size-3.5 shrink-0" />
-                            <span class="truncate">{{ __('Dépôts') }}</span>
+                            <span class="truncate">{{ __('main.deposits') }}</span>
                         </a>
 
                         <!-- Sous-menu : Liste des dépôts -->
@@ -150,7 +150,7 @@
                                     'data.show'),
                             ])>
                             <x-fas-list class="size-3.5 shrink-0" />
-                            <span class="truncate">{{ __('Liste des dépôts') }}</span>
+                            <span class="truncate">{{ __('main.deposits_list') }}</span>
                         </a>
                     </div>
                 </div>
@@ -163,9 +163,9 @@
                         'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
                             'partenaires.*'),
                     ])
-                        title="{{ __('Partenaires') }}">
+                        title="{{ __('main.partners') }}">
                         <x-fas-handshake class="size-4 shrink-0" />
-                        <span x-show="!collapsed" class="truncate">{{ __('Partenaires') }}</span>
+                        <span x-show="!collapsed" class="truncate">{{ __('main.partners') }}</span>
                     </a>
 
                     <!-- Utilisateurs -->
@@ -174,9 +174,9 @@
                         'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('users.*'),
                         'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
                             'users.*'),
-                    ]) title="{{ __('Users') }}">
+                    ]) title="{{ __('main.users') }}">
                         <x-fas-users class="size-4 shrink-0" />
-                        <span x-show="!collapsed" class="truncate">{{ __('Users') }}</span>
+                        <span x-show="!collapsed" class="truncate">{{ __('main.users') }}</span>
                     </a>
 
                     <!-- Rôles -->
@@ -185,9 +185,9 @@
                         'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('roles.*'),
                         'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
                             'roles.*'),
-                    ]) title="{{ __('Roles') }}">
+                    ]) title="{{ __('main.roles') }}">
                         <x-fas-user-shield class="size-4 shrink-0" />
-                        <span x-show="!collapsed" class="truncate">{{ __('Roles') }}</span>
+                        <span x-show="!collapsed" class="truncate">{{ __('main.roles') }}</span>
                     </a>
                 @endif
             </div>
@@ -195,13 +195,13 @@
             <!-- Indicateur de largeur en bas de la sidebar -->
             <div x-show="!collapsed"
                 class="p-3 border-t border-gray-100 dark:border-neutral-700 text-xs text-gray-400 text-center truncate">
-                INS Cameroun
+                 {{ __('main.footer_org') }}
             </div>
 
             <!-- Poignée de redimensionnement (Drag Handle) sur la bordure droite -->
             <div @mousedown="startResize()"
                 class="hidden lg:flex items-center justify-center absolute top-0 right-0 bottom-0 w-1.5 cursor-col-resize group hover:bg-emerald-600/30 transition-colors"
-                title="{{ __('Glisser pour redimensionner') }}">
+                title="{{ __('main.drag_to_resize') }}">
                 <div class="w-0.5 h-8 rounded-full bg-gray-300 group-hover:bg-emerald-600 dark:bg-neutral-600"></div>
             </div>
         </aside>
@@ -213,7 +213,7 @@
                 <button type="button" @click="mobileOpen = true"
                     class="py-2 px-3 inline-flex items-center gap-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-700 shadow-2xs hover:bg-gray-50">
                     <x-fas-bars class="size-4" />
-                    <span>{{ __('Menu') }}</span>
+                    <span>{{ __('main.menu') }}</span>
                 </button>
             </div>
 

@@ -14,7 +14,7 @@
                     <!-- Lien actif -->
                     <a href="{{ route('home') }}"
                         class="border-white text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                        {{ __('Accueil') }}
+                        {{ __('nav.home') }}
                     </a>
 
 
@@ -51,7 +51,7 @@
                                     <div class="mt-1.5">
                                         <span
                                             class="inline-flex items-center gap-x-1.5 py-0.5 px-2 rounded-md text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-800/30 dark:text-blue-400">
-                                            {{ Auth::user()->roleName->nom ??  __('Utilisateur') }}
+                                            {{ Auth::user()->roleName->nom ?? __('nav.user') }}
                                         </span>
                                     </div>
                                 </div>
@@ -67,7 +67,7 @@
                                             d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    {{ __('Préférences') }}
+                                    {{ __('nav.preferences') }}
                                 </a>
                             </div>
                         </div>
@@ -75,7 +75,7 @@
                         <!-- Bouton Logout avec icône uniquement -->
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
-                            <button type="submit" title="{{ __('Déconnexion') }}" aria-label="{{ __('Déconnexion') }}"
+                            <button type="submit" title="{{ __('nav.logout') }}" aria-label="{{ __('nav.logout') }}"
                                 class="size-8 inline-flex justify-center items-center rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer">
                                 <svg class="shrink-0 size-4" xmlns="http://w3.org" width="24" height="24"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -90,7 +90,7 @@
                 @else
                     <a href="{{ route('login') }}"
                         class="py-2 px-4 inline-flex items-center text-sm font-semibold rounded-lg bg-white text-emerald-800 hover:bg-emerald-50 transition-colors">
-                        {{ __('Login') }}
+                        {{ __('nav.login') }}
                     </a>
                 @endauth
 
@@ -123,14 +123,14 @@
                         <div
                             class="px-4 py-3 border-b border-gray-200 dark:border-neutral-700 flex items-center justify-between">
                             <span class="text-sm font-semibold text-gray-800 dark:text-white">
-                                {{ __('Notifications') }}
+                                 {{ __('nav.notifications') }}
                             </span>
                             @if (Auth::user()->unreadNotifications->count() > 0)
                                 <form action="{{ route('notifications.markAllRead') }}" method="POST">
                                     @csrf
                                     <button type="submit"
                                         class="text-xs text-blue-600 hover:underline dark:text-blue-400">
-                                        {{ __('Tout marquer comme lu') }}
+                                        {{ __('nav.mark_all_read') }}
                                     </button>
                                 </form>
                             @endif
@@ -156,12 +156,31 @@
                                 </a>
                             @empty
                                 <div class="p-6 text-center text-sm text-gray-500 dark:text-neutral-400">
-                                    {{ __('Aucune nouvelle notification') }}
+                                    {{ __('nav.no_notifications') }}
                                 </div>
                             @endforelse
                         </div>
 
                     </div>
+
+
+                </div>
+                <div class="ms-auto flex items-center gap-x-3">
+                    <!-- Sélecteur de langue (1 = FR, 2 = EN) -->
+                    <form action="{{ route('lang.switch') }}" method="POST"
+                        class="inline-flex rounded-lg border border-white/20 bg-white/10 p-0.5 text-xs font-semibold">
+                        @csrf
+                        <button type="submit" name="lang" value="1"
+                            class="px-2 py-1 rounded-md transition-colors cursor-pointer {{ app()->getLocale() === 'fr' ? 'bg-white text-gray-900 shadow-sm' : 'text-white/80 hover:text-white' }}">
+                            FR
+                        </button>
+                        <button type="submit" name="lang" value="2"
+                            class="px-2 py-1 rounded-md transition-colors cursor-pointer {{ app()->getLocale() === 'en' ? 'bg-white text-gray-900 shadow-sm' : 'text-white/80 hover:text-white' }}">
+                            EN
+                        </button>
+                    </form>
+
+                
                 </div>
 
             </div>
@@ -171,21 +190,21 @@
 </nav>
 
 <script>
-function toggleUserMenu(event) {
-    event.stopPropagation();
-    const panel = document.getElementById('user-menu-panel');
-    const chevron = document.getElementById('user-menu-chevron');
-    panel.classList.toggle('hidden');
-    chevron.classList.toggle('rotate-180');
-}
-
-document.addEventListener('click', function (event) {
-    const wrapper = document.getElementById('user-dropdown-wrapper');
-    const panel = document.getElementById('user-menu-panel');
-    const chevron = document.getElementById('user-menu-chevron');
-    if (wrapper && !wrapper.contains(event.target)) {
-        panel.classList.add('hidden');
-        chevron.classList.remove('rotate-180');
+    function toggleUserMenu(event) {
+        event.stopPropagation();
+        const panel = document.getElementById('user-menu-panel');
+        const chevron = document.getElementById('user-menu-chevron');
+        panel.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
     }
-});
+
+    document.addEventListener('click', function(event) {
+        const wrapper = document.getElementById('user-dropdown-wrapper');
+        const panel = document.getElementById('user-menu-panel');
+        const chevron = document.getElementById('user-menu-chevron');
+        if (wrapper && !wrapper.contains(event.target)) {
+            panel.classList.add('hidden');
+            chevron.classList.remove('rotate-180');
+        }
+    });
 </script>

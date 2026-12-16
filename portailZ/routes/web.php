@@ -7,8 +7,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PartenaireController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 /*
 Route::get('/', function () {
     return view('welcome');
@@ -52,8 +54,11 @@ Route::middleware('auth')->group(function () {
         Auth::user()->unreadNotifications->markAsRead();
         return back();
     })->name('notifications.markAllRead');
+    Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy.policy');
+    Route::post('/lang/switch', [LanguageController::class, 'switch'])->name('lang.switch');
 
 });
+
 
 
 

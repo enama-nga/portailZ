@@ -12,21 +12,12 @@
                         class="pb-5 mb-5 border-b border-gray-200 dark:border-neutral-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h2 class="text-xl font-bold text-gray-800 dark:text-white">
-                                {{ __('Data') }}
+                                 {{ __('data.index.title') }}
                             </h2>
                             <p class="text-sm text-gray-500 dark:text-neutral-400 mt-1">
-                                {{ __('Gestion des data') }}
+                                {{ __('data.index.subtitle') }}
                             </p>
                         </div>
-
-                        {{-- Create Button --}}
-                        {{--<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                            <button type="button" onclick="Livewire.dispatch('createRecord')"
-                                class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors cursor-pointer">
-                                <x-fas-plus class="w-3.5 h-3.5" />
-                                {{ __('New') }}
-                            </button>
-                        </div>--}}
                     </div>
 
                     {{-- DataTable --}}
@@ -75,13 +66,13 @@
             // Suppression via Modale Livewire
             window.deleteRecord = function(id) {
                 Livewire.dispatch('openConfirmModal', {
-                    title: "{{ __('Confirm Deletion') }}",
-                    message: "{{ __('Are you sure you want to delete this record?') }}",
+                    title:  @json(__('data.index.confirm_deletion')),
+                    message: @json(__('data.index.confirm_delete_record')),
                     dispatchEvent: 'deleteRecord',
                     dispatchParams: {
                         id: id
                     },
-                    confirmLabel: "{{ __('Confirm') }}",
+                    confirmLabel:  @json(__('data.index.confirm')),
                     variant: 'danger'
                 });
             };

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('Accueil - Catalogue des données publiées'))
+@section('title', __('home.home_catalog_title'))
 
 @section('content')
 <div class="space-y-6">
@@ -9,10 +9,10 @@
         <div class="pb-5 mb-5 border-b border-gray-200 dark:border-neutral-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-xl font-bold text-gray-800 dark:text-white">
-                    {{ __('Catalogue des données publiées') }}
+                    {{ __('home.published_data_catalog') }}
                 </h1>
                 <p class="text-sm text-gray-500 dark:text-neutral-400 mt-1">
-                    {{ __('Consultez et téléchargez l\'ensemble des jeux de données officiels validés et publiés.') }}
+                    {{ __('home.published_data_subtitle') }}
                 </p>
             </div>
         </div>
@@ -24,7 +24,6 @@
     </div>
 </div>
 @endsection
-
 
 @push('scripts')
     {{ $dataTable->scripts(attributes: ['type' => 'module']) }}
@@ -59,13 +58,13 @@
             // Suppression via Modale Livewire
             window.deleteRecord = function(id) {
                 Livewire.dispatch('openConfirmModal', {
-                    title: "{{ __('Confirm Deletion') }}",
-                    message: "{{ __('Are you sure you want to delete this record?') }}",
+                    title: @json(__('home.confirm_deletion')),
+                    message: @json(__('home.confirm_delete_record')),
                     dispatchEvent: 'deleteRecord',
                     dispatchParams: {
                         id: id
                     },
-                    confirmLabel: "{{ __('Confirm') }}",
+                    confirmLabel: @json(__('home.confirm')),
                     variant: 'danger'
                 });
             };
