@@ -7,6 +7,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PartenaireController;
 use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 /*
 Route::get('/', function () {
@@ -37,6 +38,21 @@ Route::middleware('auth')->group(function () {
     Route::delete('/data/{data}', [DataController::class, 'destroy'])->name('data.destroy');
     Route::get('/data/{data}/download', [DataController::class, 'download'])->name('data.download');
     Route::patch('/data/{data}/status', [DataController::class, 'updateStatus'])->name('data.status');
+
+    
+    // Cliquer sur une notification : la marque comme lue et redirige vers le transfert
+    Route::get('/notifications/{id}/read', function ($id) {
+        $notification = Auth::user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+        return redirect($notification->data['url'] ?? '/');
+    })->name('notifications.read');
+
+    // Tout marquer comme lu
+    Route::post('/notifications/mark-all-read', function () {
+        Auth::user()->unreadNotifications->markAsRead();
+        return back();
+    })->name('notifications.markAllRead');
+
 });
 
 

@@ -6,12 +6,16 @@ use App\DataTables\DataDataTable;
 use App\Models\Data;
 use App\Enums\DataStatus;
 use App\Models\Partenaire;
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Notifications\NewFileTransferNotification;
+use Illuminate\Support\Facades\Notification;
 
 class DataController extends Controller
 {
@@ -67,6 +71,26 @@ class DataController extends Controller
                 'user_id'        => Auth::id(),
             ]);
         }
+
+        $filesCount = count($request->file('files', []));
+        // Ou encore plus sûr avec hasFile :
+        $filesCount = $request->hasFile('files') ? count($request->file('files')) : 0;
+        $sender = Auth::user();
+        $senderStructure = $sender->partenaireName->nom ?? 'Structure inconnue';
+
+        // Récupérer les administrateurs (adaptez selon votre colonne : is_admin, role, etc.)
+        $admins = User::whereHas('roleName', function ($query) {
+            $query->where('nom', 'admin');
+        })->get();
+
+        Notification::send($admins, new NewFileTransferNotification(
+            $sender->name,
+            $senderStructure,
+            $filesCount,
+            route('data.index')
+        ));
+
+
 
         return redirect()
             ->route('data.index')

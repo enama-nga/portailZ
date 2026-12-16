@@ -17,30 +17,175 @@
                         {{ __('Accueil') }}
                     </a>
 
-                   
-             
+
+
                 </div>
             </div>
 
             <!-- Droite : Utilisateur connecté OU Bouton Login -->
             <div class="flex items-center gap-3">
                 @auth
-                    <span class="text-sm font-medium text-white">{{ Auth::user()->name }}</span>
+                    <div class="flex items-center gap-x-3">
+                        <!-- Dropdown Utilisateur (Nom + Rôle + Préférences) -->
+                        <div id="user-dropdown-wrapper" class="relative inline-flex">
+                            <button id="hs-dropdown-user-menu" type="button" onclick="toggleUserMenu(event)"
+                                class="py-1.5 px-2.5 inline-flex items-center gap-x-1.5 text-sm font-medium rounded-lg text-white hover:bg-white/10 focus:outline-none focus:bg-white/10 transition-colors cursor-pointer">
+                                <span>{{ Auth::user()->name }}</span>
+                                <svg id="user-menu-chevron" class="size-4 text-white/80 transition-transform duration-200"
+                                    xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
 
-                    <form method="POST" action="{{ route('logout') }}" class="inline">
-                        @csrf
-                        <button type="submit"
-                            class="py-1.5 px-3 inline-flex items-center gap-x-1.5 text-sm font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer">
-                            {{ __('Logout') }}
-                        </button>
-                    </form>
+                            <!-- Contenu du Dropdown -->
+                            <div id="user-menu-panel"
+                                class="hidden absolute right-0 top-full mt-2 min-w-56 bg-white shadow-md rounded-xl border border-gray-200 p-1.5 z-50 dark:bg-neutral-800 dark:border-neutral-700"
+                                aria-labelledby="hs-dropdown-user-menu">
+
+                                <!-- En-tête : Email & Rôle de l'utilisateur -->
+                                <div class="py-2 px-3 bg-gray-50 rounded-lg dark:bg-neutral-700/50 mb-1">
+                                    <p class="text-xs text-gray-500 dark:text-neutral-400 truncate">
+                                        {{ Auth::user()->email }}
+                                    </p>
+                                    <div class="mt-1.5">
+                                        <span
+                                            class="inline-flex items-center gap-x-1.5 py-0.5 px-2 rounded-md text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-800/30 dark:text-blue-400">
+                                            {{ Auth::user()->roleName->nom ??  __('Utilisateur') }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Lien vers les préférences -->
+                                <a href="#"
+                                    class="flex items-center gap-x-2.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-white">
+                                    <svg class="shrink-0 size-4 text-gray-500 dark:text-neutral-400" xmlns="http://w3.org"
+                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    {{ __('Préférences') }}
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Bouton Logout avec icône uniquement -->
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" title="{{ __('Déconnexion') }}" aria-label="{{ __('Déconnexion') }}"
+                                class="size-8 inline-flex justify-center items-center rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer">
+                                <svg class="shrink-0 size-4" xmlns="http://w3.org" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" x2="9" y1="12" y2="12" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
                 @else
                     <a href="{{ route('login') }}"
                         class="py-2 px-4 inline-flex items-center text-sm font-semibold rounded-lg bg-white text-emerald-800 hover:bg-emerald-50 transition-colors">
                         {{ __('Login') }}
                     </a>
                 @endauth
+
+                <!-- Cloche de notification Preline UI -->
+                <div class="hs-dropdown [--placement:bottom-right] relative inline-flex">
+                    <button id="hs-dropdown-notification" type="button"
+                        class="relative size-10 inline-flex justify-center items-center gap-x-2 rounded-full border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none dark:bg-neutral-800 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-700">
+                        <!-- Icône Cloche -->
+                        <svg class="shrink-0 size-4" xmlns="http://w3.org" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                        </svg>
+
+                        <!-- Badge compteur (affiché uniquement s'il y a des notifications non lues) -->
+                        @if (Auth::user()->unreadNotifications->count() > 0)
+                            <span
+                                class="absolute top-0 end-0 inline-flex items-center py-0.5 px-1.5 rounded-full text-xs font-medium transform -translate-y-1/2 translate-x-1/2 bg-red-500 text-white">
+                                {{ Auth::user()->unreadNotifications->count() }}
+                            </span>
+                        @endif
+                    </button>
+
+                    <!-- Dropdown des notifications -->
+                    <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-80 max-w-sm bg-white shadow-md rounded-xl border border-gray-200 mt-2 z-50 dark:bg-neutral-800 dark:border-neutral-700"
+                        aria-labelledby="hs-dropdown-notification">
+
+                        <!-- En-tête du dropdown -->
+                        <div
+                            class="px-4 py-3 border-b border-gray-200 dark:border-neutral-700 flex items-center justify-between">
+                            <span class="text-sm font-semibold text-gray-800 dark:text-white">
+                                {{ __('Notifications') }}
+                            </span>
+                            @if (Auth::user()->unreadNotifications->count() > 0)
+                                <form action="{{ route('notifications.markAllRead') }}" method="POST">
+                                    @csrf
+                                    <button type="submit"
+                                        class="text-xs text-blue-600 hover:underline dark:text-blue-400">
+                                        {{ __('Tout marquer comme lu') }}
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+
+                        <!-- Liste des notifications -->
+                        <div class="max-h-72 overflow-y-auto divide-y divide-gray-200 dark:divide-neutral-700">
+                            @forelse(Auth::user()->unreadNotifications as $notification)
+                                <a href="{{ route('notifications.read', $notification->id) }}"
+                                    class="p-4 flex items-start gap-x-3 hover:bg-gray-50 dark:hover:bg-neutral-700/50 transition">
+                                    <span class="mt-1 size-2 shrink-0 rounded-full bg-blue-600"></span>
+                                    <div class="grow">
+                                        <p class="text-sm font-medium text-gray-800 dark:text-neutral-200">
+                                            {{ $notification->data['title'] }}
+                                        </p>
+                                        <p class="text-xs text-gray-600 dark:text-neutral-400 mt-0.5">
+                                            {{ $notification->data['message'] }}
+                                        </p>
+                                        <p class="text-[11px] text-gray-400 mt-1">
+                                            {{ $notification->created_at->diffForHumans() }}
+                                        </p>
+                                    </div>
+                                </a>
+                            @empty
+                                <div class="p-6 text-center text-sm text-gray-500 dark:text-neutral-400">
+                                    {{ __('Aucune nouvelle notification') }}
+                                </div>
+                            @endforelse
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
+
         </div>
     </div>
 </nav>
+
+<script>
+function toggleUserMenu(event) {
+    event.stopPropagation();
+    const panel = document.getElementById('user-menu-panel');
+    const chevron = document.getElementById('user-menu-chevron');
+    panel.classList.toggle('hidden');
+    chevron.classList.toggle('rotate-180');
+}
+
+document.addEventListener('click', function (event) {
+    const wrapper = document.getElementById('user-dropdown-wrapper');
+    const panel = document.getElementById('user-menu-panel');
+    const chevron = document.getElementById('user-menu-chevron');
+    if (wrapper && !wrapper.contains(event.target)) {
+        panel.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+    }
+});
+</script>
