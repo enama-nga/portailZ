@@ -2,9 +2,9 @@
 
 return [
     'page_title' => 'Login',
-    'app_name' => 'NIS Cameroon',
+    'app_name' => 'INS Cameroon',
     'portal_login' => 'Portal Login',
-    'subtitle' => 'Data Sharing - NIS Cameroon',
+    'subtitle' => 'Data Sharing - INS Cameroon',
     'email_label' => 'Email Address',
     'email_placeholder' => 'example@ins-cameroun.cm',
     'password_label' => 'Password',

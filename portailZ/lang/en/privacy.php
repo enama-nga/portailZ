@@ -2,14 +2,14 @@
 
 return [
     'title' => 'Privacy Policy',
-    'subtitle' => 'Personal Data Protection and Statistical Confidentiality — NIS Cameroon (Portal Z)',
+    'subtitle' => 'Personal Data Protection and Statistical Confidentiality — INS Cameroon (Portal Z)',
     'last_updated' => 'Last updated: December 2026',
     'back_home' => 'Back to home',
 
     'sections' => [
         'purpose' => [
             'title' => '1. Purpose and Legal Framework',
-            'content' => 'This privacy policy outlines the rules governing the collection, processing, sharing, and security of data exchanged on Portal Z of the National Institute of Statistics (NIS Cameroon), in accordance with applicable laws on statistical confidentiality and personal data protection.',
+            'content' => 'This privacy policy outlines the rules governing the collection, processing, sharing, and security of data exchanged on Portal Z of the National Institute of Statistics (INS Cameroon), in accordance with applicable laws on statistical confidentiality and personal data protection.',
         ],
         'data_collected' => [
             'title' => '2. Data Collected and Exchanged',
@@ -25,11 +25,11 @@ return [
         ],
         'security' => [
             'title' => '4. Security and Retention',
-            'content' => 'Access to the platform is strictly restricted to personnel accredited by NIS Cameroon and its partner organizations. Transfers are encrypted and every action is governed by role-based access control.',
+            'content' => 'Access to the platform is strictly restricted to personnel accredited by INS Cameroon and its partner organizations. Transfers are encrypted and every action is governed by role-based access control.',
         ],
         'rights' => [
             'title' => '5. Your Rights and Contact',
-            'content' => 'In accordance with applicable regulations, users have the right to access and rectify their profile information by contacting the system administrator or the Information Systems Directorate of NIS Cameroon.',
+            'content' => 'In accordance with applicable regulations, users have the right to access and rectify their profile information by contacting the system administrator or the Information Systems Directorate of INS Cameroon.',
         ],
     ],
 ];

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'default_title' => 'Portal Z - NIS Cameroon',
+    'default_title' => 'Portal Z - INS Cameroon',
     'navigation' => 'Navigation',
     'toggle_sidebar' => 'Collapse / Expand menu',
     'home' => 'Home',
@@ -11,7 +11,7 @@ return [
     'partners' => 'Partners',
     'users' => 'Users',
     'roles' => 'Roles',
-    'footer_org' => 'NIS Cameroon',
+    'footer_org' => 'INS Cameroon',
     'drag_to_resize' => 'Drag to resize',
     'menu' => 'Menu',
     'processing' => 'Processing...',

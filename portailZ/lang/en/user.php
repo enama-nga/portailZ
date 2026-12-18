@@ -13,7 +13,7 @@ return [
     'email_placeholder' => 'Enter email...',
     'password' => 'Password',
     'partner' => 'Partner',
-    'no_partner_internal' => '-- No partner (Internal NIS) --',
+    'no_partner_internal' => '-- No partner (Internal INS) --',
     'active' => 'Active',
     'role' => 'Role',
     'select_role' => '-- Select a role --',

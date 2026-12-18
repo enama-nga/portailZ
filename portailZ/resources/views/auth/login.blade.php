@@ -33,8 +33,8 @@
             <a href="{{ route('home') }}" class="inline-block mb-2">
                 <img class="h-12 w-auto mx-auto" src="{{ asset('images/logo.png') }}" alt="INS Cameroun">
             </a>
-            <h1 class="text-xl font-bold">{{ __('Connexion au Portail') }}</h1>
-            <p class="text-xs text-emerald-100 mt-1">{{ __('Partage de données - INS Cameroun') }}</p>
+            <h1 class="text-xl font-bold">{{ __('login.portal_login') }}</h1>
+            <p class="text-xs text-emerald-100 mt-1">{{ __('login.subtitle') }}</p>
         </div>
 
         <div class="p-6 sm:p-8">
