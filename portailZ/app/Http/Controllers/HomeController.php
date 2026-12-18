@@ -38,7 +38,7 @@ class HomeController extends Controller
         }
 
         return back()->withErrors([
-            'email' => __('The provided credentials do not match our records.'),
+            'email' =>  __('home.messages.invalid_credentials'),
         ])->onlyInput('email');
     }
 

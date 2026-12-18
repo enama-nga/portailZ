@@ -24,13 +24,13 @@
                 <div class="flex items-center gap-2.5">
                     <span class="size-2.5 rounded-full bg-emerald-300"></span>
                     <h3 class="text-lg font-bold">
-                        {{ $roleId ? __('Edit Role') : __('New Role') }}
+                        {{ $roleId ? __('role.edit_title') : __('role.new_title') }}
                     </h3>
                 </div>
                 <button type="button"
                         @click="open = false"
                         class="size-8 inline-flex justify-center items-center rounded-lg text-emerald-100 hover:bg-emerald-800 hover:text-white transition-colors cursor-pointer">
-                    <span class="sr-only">{{ __('Close') }}</span>
+                    <span class="sr-only">{{ __('role.close') }}</span>
                     <svg class="size-4" xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
                     </svg>
@@ -43,12 +43,12 @@
                     <!-- Champ Nom -->
                     <div>
                         <label for="role-nom" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Nom') }} <span class="text-red-600">*</span>
+                            {{ __('role.name') }} <span class="text-red-600">*</span>
                         </label>
                         <input type="text"
                                id="role-nom"
                                wire:model="nom"
-                               placeholder="{{ __('Enter nom...') }}"
+                               placeholder="{{ __('role.name_placeholder') }}"
                                @class([
                                    'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
                                    'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('nom'),
@@ -62,12 +62,12 @@
                     <!-- Champ Description -->
                     <div>
                         <label for="role-description" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Description') }}
+                            {{ __('role.description') }}
                         </label>
                         <textarea id="role-description"
                                   wire:model="description"
                                   rows="4"
-                                  placeholder="{{ __('Enter description...') }}"
+                                  placeholder="{{ __('role.description_placeholder') }}"
                                   @class([
                                       'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
                                       'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('description'),
@@ -84,16 +84,16 @@
                     <button type="button"
                             @click="open = false"
                             class="py-2.5 px-4 inline-flex items-center text-sm font-medium rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer dark:bg-neutral-900 dark:border-neutral-600 dark:text-neutral-300">
-                        {{ __('Cancel') }}
+                         {{ __('role.cancel') }}
                     </button>
 
                     <button type="submit"
                             class="py-2.5 px-5 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 shadow-2xs transition-colors cursor-pointer">
                         <span wire:loading.remove wire:target="save">
-                            {{ $roleId ? __('Update') : __('Save') }}
+                            {{ $roleId ?  __('role.update') : __('role.save')  }}
                         </span>
                         <span wire:loading wire:target="save">
-                            {{ __('Saving...') }}
+                           {{ __('role.saving') }}
                         </span>
                     </button>
                 </div>

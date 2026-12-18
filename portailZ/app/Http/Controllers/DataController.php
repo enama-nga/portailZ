@@ -160,13 +160,13 @@ class DataController extends Controller
 
         return redirect()
             ->route('data.show', $data)
-            ->with('success', __('Dépôt mis à jour avec succès.'));
+            ->with('success',  __('data.messages.saved_success'));
     }
 
     public function download(Data $data)
     {
         if (! Storage::disk('public')->exists($data->fichier_path)) {
-            return back()->withErrors(['fichier' => __('Le fichier est introuvable sur le serveur.')]);
+            return back()->withErrors(['fichier' => __('data.messages.file_not_found')]);
         }
 
         return Storage::disk('public')->download($data->fichier_path, $data->fichier_nom);
@@ -178,7 +178,7 @@ class DataController extends Controller
 
         return redirect()
             ->route('data.index')
-            ->with('success', __('Dépôt supprimé avec succès.'));
+            ->with('success', __('data.messages.deposit_deleted_success'));
     }
 
     public function updateStatus(Request $request, Data $data): RedirectResponse
@@ -196,7 +196,7 @@ class DataController extends Controller
                 'max:1000',
             ],
         ], [
-            'motif_rejet.required' => __('Veuillez préciser le motif du rejet.'),
+            'motif_rejet.required' => __('data.messages.rejection_reason_required'),
         ]);
 
         $data->update([
@@ -209,9 +209,9 @@ class DataController extends Controller
         ]);
 
         $message = match ($validated['statut']) {
-            DataStatus::VALIDE->value => __('Dépôt validé avec succès.'),
-            DataStatus::REJETE->value => __('Dépôt rejeté.'),
-            DataStatus::PUBLIE->value => __('Dépôt publié avec succès.'),
+            DataStatus::VALIDE->value => __('data.messages.validated_success'),
+            DataStatus::REJETE->value => __('data.messages.rejected_success'),
+            DataStatus::PUBLIE->value => __('data.messages.published_success'),
         };
 
         return redirect()

@@ -1,0 +1,66 @@
+<?php
+
+return [
+    'title' => 'Users',
+    'subtitle' => 'Users management',
+    'new' => 'New',
+    'edit_title' => 'Edit User',
+    'new_title' => 'New User',
+    'close' => 'Close',
+    'name' => 'Name',
+    'name_placeholder' => 'Enter name...',
+    'email' => 'Email',
+    'email_placeholder' => 'Enter email...',
+    'password' => 'Password',
+    'partner' => 'Partner',
+    'no_partner_internal' => '-- No partner (Internal NIS) --',
+    'active' => 'Active',
+    'role' => 'Role',
+    'select_role' => '-- Select a role --',
+    'cancel' => 'Cancel',
+    'update' => 'Update',
+    'save' => 'Save',
+    'saving' => 'Saving...',
+
+    'messages' => [
+        'deleted_success' => 'User deleted successfully.',
+        'updated_success' => 'User updated successfully.',
+        'created_success' => 'User created successfully.',
+        'unexpected_error' => 'An unexpected error occurred.',
+
+        // Validation rules
+        'name_required' => 'The user name is required.',
+        'name_min' => 'The user name must be at least :min characters.',
+        'name_unique' => 'This user name already exists.',
+        'email_required' => 'The email is required.',
+        'email_max' => 'The email may not be greater than :max characters.',
+        'password_required' => 'The password is required.',
+        'password_max' => 'The password may not be greater than :max characters.',
+        'partenaire_required' => 'The partner is required.',
+        'partenaire_max' => 'The partner may not be greater than :max characters.',
+        'active_boolean' => 'The active field must be true or false.',
+        'role_required' => 'The role is required.',
+        'role_max' => 'The role may not be greater than :max characters.',
+        'lang_required' => 'The language is required.',
+        'lang_max' => 'The language may not be greater than :max characters.',
+    ],
+
+    'attributes' => [
+        'name' => 'name',
+        'email' => 'email address',
+        'password' => 'password',
+        'partenaire' => 'partner',
+        'active' => 'active',
+        'role' => 'role',
+        'lang' => 'language',
+    ],
+
+    'columns' => [
+        'name' => 'Name',
+        'email' => 'Email Address',
+        'partenaire' => 'Partner',
+        'role' => 'Role',
+        'active' => 'Active',
+        'created_at' => 'Created at',
+    ],
+];

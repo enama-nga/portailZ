@@ -26,12 +26,12 @@ class ConfirmModal extends Component
         string $cancelLabel = '',
         string $variant = 'danger'
     ): void {
-        $this->title = $title ?: __('Confirm Action');
-        $this->message = $message ?: __('Are you sure you want to proceed?');
+        $this->title = $title ?: __('main.confirm_modal.title');
+        $this->message = $message ?: __('main.confirm_modal.message');
         $this->dispatchEvent = $dispatchEvent;
         $this->dispatchParams = $dispatchParams;
-        $this->confirmLabel = $confirmLabel ?: __('Confirm');
-        $this->cancelLabel = $cancelLabel ?: __('Cancel');
+        $this->confirmLabel = $confirmLabel ?: __('main.confirm_modal.confirm');
+        $this->cancelLabel = $cancelLabel ?: __('main.confirm_modal.cancel');
         $this->variant = $variant;
         $this->show = true;
     }

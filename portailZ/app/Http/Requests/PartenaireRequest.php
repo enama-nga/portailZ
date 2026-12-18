@@ -51,26 +51,26 @@ class PartenaireRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'nom' => __('nom'),
-            'description' => __('description'),
-            'secteur' => __('secteur'),
-            'status' => __('status'),
-            'pointsfocaux' => __('pointsfocaux'),
+            'nom' => __('partenaire.attributes.nom'),
+            'description' => __('partenaire.attributes.description'),
+            'secteur' => __('partenaire.attributes.secteur'),
+            'status' => __('partenaire.attributes.status'),
+            'pointsfocaux' => __('partenaire.attributes.pointsfocaux'),
         ];
     }
 
     public function messages(): array
     {
         return [
-            'nom.required' => __('The partenaire nom is required.'),
-            'nom.min' => __('The partenaire nom must be at least :min characters.'),
-            'nom.unique' => __('This partenaire nom already exists.'),
-            'description.max' => __('The description may not be greater than :max characters.'),
-            'secteur.required' => __('The secteur is required.'),
-            'secteur.max' => __('The secteur may not be greater than :max characters.'),
-            'status.required' => __('The status is required.'),
-            'status.max' => __('The status may not be greater than :max characters.'),
-            'pointsfocaux.max' => __('The pointsfocaux may not be greater than :max characters.'),
+            'nom.required' => __('partenaire.messages.nom_required'),
+            'nom.min' => __('partenaire.messages.nom_min'),
+            'nom.unique' => __('partenaire.messages.nom_unique'),
+            'description.max' => __('partenaire.messages.description_max'),
+            'secteur.required' => __('partenaire.messages.secteur_required'),
+            'secteur.max' => __('partenaire.messages.secteur_max'),
+            'status.required' => __('partenaire.messages.status_required'),
+            'status.max' => __('partenaire.messages.status_max'),
+            'pointsfocaux.max' => __('partenaire.messages.pointsfocaux_max'),
         ];
     }
 }

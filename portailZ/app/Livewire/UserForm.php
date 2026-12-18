@@ -56,7 +56,7 @@ class UserForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('user.messages.unexpected_error'));
         }
     }
 
@@ -67,10 +67,10 @@ class UserForm extends Component
             $user = User::findOrFail($id);
             $user->delete();
 
-            $this->toastSuccess(__('User deleted successfully.'));
+            $this->toastSuccess(__('user.messages.deleted_success'));
             $this->dispatch('refresh-table');
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('user.messages.unexpected_error'));
         }
     }
 
@@ -81,10 +81,10 @@ class UserForm extends Component
 
             if ($this->userId) {
                 User::findOrFail($this->userId)->update($validated);
-                $this->toastSuccess(__('User updated successfully.'));
+                $this->toastSuccess(__('user.messages.updated_success'));
             } else {
                 User::create($validated);
-                $this->toastSuccess(__('User created successfully.'));
+                $this->toastSuccess(__('user.messages.created_success'));
             }
 
             $this->close();
@@ -92,7 +92,7 @@ class UserForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('user.messages.unexpected_error'));
         }
     }
 

@@ -24,13 +24,13 @@
                 <div class="flex items-center gap-2.5">
                     <span class="size-2.5 rounded-full bg-emerald-300"></span>
                     <h3 class="text-lg font-bold">
-                        {{ $userId ? __('Edit User') : __('New User') }}
+                        {{ $userId ? __('user.edit_title') : __('user.new_title') }}
                     </h3>
                 </div>
                 <button type="button"
                         @click="open = false"
                         class="size-8 inline-flex justify-center items-center rounded-lg text-emerald-100 hover:bg-emerald-800 hover:text-white transition-colors cursor-pointer">
-                    <span class="sr-only">{{ __('Close') }}</span>
+                    <span class="sr-only">{{ __('user.close') }}</span>
                     <svg class="size-4" xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
                     </svg>
@@ -43,12 +43,12 @@
                     <!-- Champ Name -->
                     <div>
                         <label for="user-name" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Name') }} <span class="text-red-600">*</span>
+                            {{ __('user.name') }} <span class="text-red-600">*</span>
                         </label>
                         <input type="text"
                                id="user-name"
                                wire:model="name"
-                               placeholder="{{ __('Enter name...') }}"
+                               placeholder="{{ __('user.name_placeholder') }}"
                                @class([
                                    'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
                                    'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('name'),
@@ -62,12 +62,12 @@
                     <!-- Champ Email -->
                     <div>
                         <label for="user-email" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Email') }}
+                            {{ __('user.email') }}
                         </label>
                         <input type="text"
                                id="user-email"
                                wire:model="email"
-                               placeholder="{{ __('Enter email...') }}"
+                               placeholder="{{ __('user.email_placeholder') }}"
                                @class([
                                    'py-2.5 px-4 block w-full rounded-lg text-sm bg-white text-gray-900 shadow-2xs transition-colors focus:outline-hidden focus:ring-2 dark:bg-neutral-900 dark:text-neutral-200',
                                    'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('email'),
@@ -81,7 +81,7 @@
                     <!-- Champ Password -->
                     <div>
                         <label for="user-password" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Password') }}
+                             {{ __('user.password') }}
                         </label>
                         <input type="password"
                                    id="user-password"
@@ -100,7 +100,7 @@
                     <!-- Champ Partenaire -->
                     <div>
                         <label for="user-partenaire" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Partenaire') }}
+                             {{ __('user.partner') }}
                         </label>
                          <select id="user-partenaire"
                                     wire:model="partenaire"
@@ -109,7 +109,7 @@
                                         'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('partenaire'),
                                         'border-2 border-red-500 focus:border-red-600 focus:ring-red-600/20' => $errors->has('partenaire'),
                                     ])>
-                                <option value="">{{ __('-- Aucun partenaire (Interne INS) --') }}</option>
+                                <option value="">{{ __('user.no_partner_internal') }}</option>
                                 @foreach ($partenaires as $item)
                                     <option value="{{ $item->id }}">{{ $item->nom }}</option>
                                 @endforeach
@@ -126,7 +126,7 @@
                                    id="user-active"
                                    wire:model="active"
                                    class="size-5 rounded-sm border-gray-300 text-emerald-600 focus:ring-emerald-600">
-                            <span class="text-sm font-semibold text-gray-800 dark:text-white">{{ __('Active') }}</span>
+                            <span class="text-sm font-semibold text-gray-800 dark:text-white">{{ __('user.active') }}</span>
                         </label>
                         @error('active')
                             <p class="text-xs font-medium text-red-600 mt-1.5">{{ $message }}</p>
@@ -136,7 +136,7 @@
                     <!-- Champ Role -->
                     <div>
                         <label for="user-role" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                            {{ __('Role') }}
+                             {{ __('user.role') }}
                         </label>
                         <select id="user-role"
                                     wire:model="role"
@@ -145,7 +145,7 @@
                                         'border border-gray-300 focus:border-emerald-600 focus:ring-emerald-600/20 dark:border-neutral-600' => !$errors->has('role'),
                                         'border-2 border-red-500 focus:border-red-600 focus:ring-red-600/20' => $errors->has('role'),
                                     ])>
-                                <option value="">{{ __('-- Sélectionner un rôle --') }}</option>
+                                <option value="">{{ __('user.select_role') }}</option>
                                 @foreach ($roles as $r)
                                     <option value="{{ $r->id }}">{{ ucfirst(str_replace('_', ' ', $r->nom)) }}</option>
                                 @endforeach
@@ -162,16 +162,16 @@
                     <button type="button"
                             @click="open = false"
                             class="py-2.5 px-4 inline-flex items-center text-sm font-medium rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer dark:bg-neutral-900 dark:border-neutral-600 dark:text-neutral-300">
-                        {{ __('Cancel') }}
+                        {{ __('user.cancel') }}
                     </button>
 
                     <button type="submit"
                             class="py-2.5 px-5 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 shadow-2xs transition-colors cursor-pointer">
                         <span wire:loading.remove wire:target="save">
-                            {{ $userId ? __('Update') : __('Save') }}
+                            {{ $userId ? __('user.update') : __('user.save') }}
                         </span>
                         <span wire:loading wire:target="save">
-                            {{ __('Saving...') }}
+                            {{ __('user.saving') }}
                         </span>
                     </button>
                 </div>

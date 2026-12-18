@@ -54,33 +54,34 @@ class UserRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => __('name'),
-            'email' => __('email'),
-            'password' => __('password'),
-            'partenaire' => __('partenaire'),
-            'active' => __('active'),
-            'role' => __('role'),
-            'lang' => __('lang'),
+            'name' => __('user.attributes.name'),
+            'email' => __('user.attributes.email'),
+            'password' => __('user.attributes.password'),
+            'partenaire' => __('user.attributes.partenaire'),
+            'active' => __('user.attributes.active'),
+            'role' => __('user.attributes.role'),
+            'lang' => __('user.attributes.lang'),
         ];
     }
 
     public function messages(): array
     {
+
         return [
-            'name.required' => __('The user name is required.'),
-            'name.min' => __('The user name must be at least :min characters.'),
-            'name.unique' => __('This user name already exists.'),
-            'email.required' => __('The email is required.'),
-            'email.max' => __('The email may not be greater than :max characters.'),
-            'password.required' => __('The password is required.'),
-            'password.max' => __('The password may not be greater than :max characters.'),
-            'partenaire.required' => __('The partenaire is required.'),
-            'partenaire.max' => __('The partenaire may not be greater than :max characters.'),
-            'active.boolean' => __('The active field must be true or false.'),
-            'role.required' => __('The role is required.'),
-            'role.max' => __('The role may not be greater than :max characters.'),
-            'lang.required' => __('The lang is required.'),
-            'lang.max' => __('The lang may not be greater than :max characters.'),
+            'name.required' => __('user.messages.name_required'),
+            'name.min' => __('user.messages.name_min'),
+            'name.unique' => __('user.messages.name_unique'),
+            'email.required' => __('user.messages.email_required'),
+            'email.max' => __('user.messages.email_max'),
+            'password.required' => __('user.messages.password_required'),
+            'password.max' => __('user.messages.password_max'),
+            'partenaire.required' => __('user.messages.partenaire_required'),
+            'partenaire.max' => __('user.messages.partenaire_max'),
+            'active.boolean' => __('user.messages.active_boolean'),
+            'role.required' => __('user.messages.role_required'),
+            'role.max' => __('user.messages.role_max'),
+            'lang.required' => __('user.messages.lang_required'),
+            'lang.max' => __('user.messages.lang_max'),
         ];
     }
 }

@@ -90,15 +90,15 @@ class DataDataTable extends BaseDataTable
     {
         return [
             $this->makeActionColumn(),
-            $this->makeColumn('reference', __('Reference'), ['sortable' => true]),
-            $this->makeColumn('titre', __('Titre')),
-            $this->makeColumn('fichier_nom', __('Fichier Nom')),
-            $this->makeColumn('periode', __('Periode')),
-            $this->makeColumn('statut', __('Statut')),
-            $this->makeColumn('motif_rejet', __('Motif Rejet')),
-            $this->makeColumn('partenaire_id', __('Partenaire Id')),
-            $this->makeColumn('user_id', __('User Id')),
-            $this->makeColumn('created_at', __('Created at'), ['searchable' => false]),
+            $this->makeColumn('reference', __('data.columns.reference'), ['sortable' => true]),
+            $this->makeColumn('titre', __('data.columns.titre')),
+            $this->makeColumn('fichier_nom', __('data.columns.fichier_nom')),
+            $this->makeColumn('periode', __('data.columns.periode')),
+            $this->makeColumn('statut', __('data.columns.statut')),
+            //$this->makeColumn('motif_rejet', __('data.columns.motif_rejet')),
+            $this->makeColumn('partenaire_id', __('data.columns.partenaire_id')),
+            $this->makeColumn('user_id', __('data.columns.user_id')),
+            $this->makeColumn('created_at', __('data.columns.created_at'), ['searchable' => false]),
         ];
     }
 }

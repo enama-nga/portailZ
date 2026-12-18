@@ -7,4 +7,8 @@ return [
     'confirm_deletion' => 'Confirm Deletion',
     'confirm_delete_record' => 'Are you sure you want to delete this record?',
     'confirm' => 'Confirm',
+
+    'messages' => [
+        'invalid_credentials' => 'The provided credentials do not match our records.',
+    ],
 ];

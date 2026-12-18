@@ -31,7 +31,7 @@ class AuthController extends Controller
             Auth::logout();
 
             return back()->withErrors([
-                'email' => __('Your account is inactive. Please contact an administrator.'),
+                'email' => __('auth.inactive_account'),
             ])->onlyInput('email');
         }
 
@@ -46,7 +46,7 @@ class AuthController extends Controller
     }
 
     return back()->withErrors([
-        'email' => __('Invalid email or password.'),
+        'email' => __('auth.invalid_credentials'),
     ])->onlyInput('email');
 }
     public function logout(Request $request): RedirectResponse

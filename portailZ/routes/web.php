@@ -16,7 +16,7 @@ Route::get('/', function () {
     return view('welcome');
 }); */
 
-
+ Route::post('/lang/switch', [LanguageController::class, 'switch'])->name('lang.switch');
 // Public / Guest Authentication Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -55,9 +55,9 @@ Route::middleware('auth')->group(function () {
         return back();
     })->name('notifications.markAllRead');
     Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy.policy');
-    Route::post('/lang/switch', [LanguageController::class, 'switch'])->name('lang.switch');
-
 });
+
+
 
 
 

@@ -46,14 +46,14 @@ class PartenaireDataTable extends BaseDataTable
 
     public function getColumns(): array
     {
-        return [
+         return [
             $this->makeActionColumn(),
-            $this->makeColumn('nom', __('Nom'), ['sortable' => true]),
-            $this->makeColumn('description', __('Description')),
-            $this->makeColumn('secteur', __('Secteur')),
-            $this->makeColumn('status', __('Status')),
-            $this->makeColumn('pointsfocaux', __('Pointsfocaux')),
-            $this->makeColumn('created_at', __('Created at'), ['searchable' => false]),
+            $this->makeColumn('nom', __('partenaire.columns.nom'), ['sortable' => true]),
+            $this->makeColumn('description', __('partenaire.columns.description')),
+            $this->makeColumn('secteur', __('partenaire.columns.secteur')),
+            $this->makeColumn('status', __('partenaire.columns.status')),
+            $this->makeColumn('pointsfocaux', __('partenaire.columns.pointsfocaux')),
+            $this->makeColumn('created_at', __('partenaire.columns.created_at'), ['searchable' => false]),
         ];
     }
 }

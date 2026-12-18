@@ -14,4 +14,5 @@ return [
     'footer_org' => 'INS Cameroun',
     'drag_to_resize' => 'Glisser pour redimensionner',
     'menu' => 'Menu',
+    'processing' => 'Traitement en cours...',
 ];

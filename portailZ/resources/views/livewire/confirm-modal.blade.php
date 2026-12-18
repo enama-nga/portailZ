@@ -54,7 +54,7 @@
                     <button type="button" wire:click="confirm"
                         class="py-2 px-4 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors cursor-pointer">
                         <span wire:loading.remove wire:target="confirm">{{ $confirmLabel }}</span>
-                        <span wire:loading wire:target="confirm">{{ __('Processing...') }}</span>
+                        <span wire:loading wire:target="confirm">{{ __('main.processing') }}</span>
                     </button>
                 </div>
 

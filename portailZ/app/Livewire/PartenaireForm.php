@@ -50,7 +50,7 @@ class PartenaireForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('partenaire.messages.unexpected_error'));
         }
     }
 
@@ -61,10 +61,10 @@ class PartenaireForm extends Component
             $partenaire = Partenaire::findOrFail($id);
             $partenaire->delete();
 
-            $this->toastSuccess(__('Partenaire deleted successfully.'));
+            $this->toastSuccess(__('partenaire.messages.deleted_success'));
             $this->dispatch('refresh-table');
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('partenaire.messages.unexpected_error'));
         }
     }
 
@@ -75,10 +75,10 @@ class PartenaireForm extends Component
 
             if ($this->partenaireId) {
                 Partenaire::findOrFail($this->partenaireId)->update($validated);
-                $this->toastSuccess(__('Partenaire updated successfully.'));
+                $this->toastSuccess(__('partenaire.messages.updated_success'));
             } else {
                 Partenaire::create($validated);
-                $this->toastSuccess(__('Partenaire created successfully.'));
+                $this->toastSuccess(__('partenaire.messages.created_success'));
             }
 
             $this->close();
@@ -86,7 +86,7 @@ class PartenaireForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('partenaire.messages.unexpected_error'));
         }
     }
 

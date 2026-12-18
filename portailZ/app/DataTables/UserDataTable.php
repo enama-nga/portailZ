@@ -53,13 +53,12 @@ class UserDataTable extends BaseDataTable
     {
         return [
             $this->makeActionColumn(),
-            $this->makeColumn('name', __('Name'), ['sortable' => true]),
-            $this->makeColumn('email', __('Email')),
-            $this->makeColumn('partenaire', __('Partenaire')),
-            $this->makeColumn('active', __('Active')),
-            $this->makeColumn('role', __('Role')),
-            $this->makeColumn('lang', __('Lang')),
-            $this->makeColumn('created_at', __('Created at'), ['searchable' => false]),
+            $this->makeColumn('name', __('user.columns.name'), ['sortable' => true]),
+            $this->makeColumn('email', __('user.columns.email')),
+            $this->makeColumn('partenaire', __('user.columns.partenaire')),
+            $this->makeColumn('role', __('user.columns.role')),
+            $this->makeColumn('active', __('user.columns.active')),
+            $this->makeColumn('created_at', __('user.columns.created_at'), ['searchable' => false]),
         ];
     }
 }

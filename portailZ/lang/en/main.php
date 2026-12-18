@@ -14,4 +14,12 @@ return [
     'footer_org' => 'NIS Cameroon',
     'drag_to_resize' => 'Drag to resize',
     'menu' => 'Menu',
+    'processing' => 'Processing...',
+
+    'confirm_modal' => [
+        'title' => 'Confirm Action',
+        'message' => 'Are you sure you want to proceed?',
+        'confirm' => 'Confirm',
+        'cancel' => 'Cancel',
+    ],
 ];

@@ -45,9 +45,9 @@ class RoleDataTable extends BaseDataTable
     {
         return [
             $this->makeActionColumn(),
-            $this->makeColumn('nom', __('Nom'), ['sortable' => true]),
-            $this->makeColumn('description', __('Description')),
-            $this->makeColumn('created_at', __('Created at'), ['searchable' => false]),
+            $this->makeColumn('nom', __('role.columns.nom'), ['sortable' => true]),
+            $this->makeColumn('description', __('role.columns.description')),
+            $this->makeColumn('created_at', __('role.columns.created_at'), ['searchable' => false]),
         ];
     }
 }

@@ -12,10 +12,10 @@
                         class="pb-5 mb-5 border-b border-gray-200 dark:border-neutral-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <h2 class="text-xl font-bold text-gray-800 dark:text-white">
-                                {{ __('Roles') }}
+                                {{ __('role.title') }}
                             </h2>
                             <p class="text-sm text-gray-500 dark:text-neutral-400 mt-1">
-                                {{ __('Gestion des roles') }}
+                                {{ __('role.subtitle') }}
                             </p>
                         </div>
 
@@ -24,7 +24,7 @@
                             <button type="button" onclick="Livewire.dispatch('createRecord')"
                                 class="py-2 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-hidden transition-colors cursor-pointer">
                                 <x-fas-plus class="w-3.5 h-3.5" />
-                                {{ __('New') }}
+                                {{ __('role.new') }}
                             </button>
                         </div>
                     </div>

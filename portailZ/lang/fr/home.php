@@ -7,4 +7,8 @@ return [
     'confirm_deletion' => 'Confirmer la suppression',
     'confirm_delete_record' => 'Êtes-vous sûr de vouloir supprimer cet enregistrement ?',
     'confirm' => 'Confirmer',
+
+    'messages' => [
+        'invalid_credentials' => 'Ces identifiants ne correspondent pas à nos enregistrements.',
+    ],
 ];

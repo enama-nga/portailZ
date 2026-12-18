@@ -12,10 +12,10 @@ enum DataStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::EN_ATTENTE => __('En attente'),
-            self::VALIDE => __('Validé'),
-            self::REJETE => __('Rejeté'),
-            self::PUBLIE => __('Publié'),
+            self::EN_ATTENTE => __('data.status.en_attente'),
+            self::VALIDE => __('data.status.valide'),
+            self::REJETE => __('data.status.rejete'),
+            self::PUBLIE => __('data.status.publie'),
         };
     }
 

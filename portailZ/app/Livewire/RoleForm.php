@@ -44,7 +44,7 @@ class RoleForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('role.messages.unexpected_error'));
         }
     }
 
@@ -55,10 +55,10 @@ class RoleForm extends Component
             $role = Role::findOrFail($id);
             $role->delete();
 
-            $this->toastSuccess(__('Role deleted successfully.'));
+            $this->toastSuccess(__('role.messages.deleted_success'));
             $this->dispatch('refresh-table');
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('role.messages.unexpected_error'));
         }
     }
 
@@ -69,10 +69,10 @@ class RoleForm extends Component
 
             if ($this->roleId) {
                 Role::findOrFail($this->roleId)->update($validated);
-                $this->toastSuccess(__('Role updated successfully.'));
+                $this->toastSuccess(__('role.messages.updated_success'));
             } else {
                 Role::create($validated);
-                $this->toastSuccess(__('Role created successfully.'));
+                $this->toastSuccess(__('role.messages.created_success'));
             }
 
             $this->close();
@@ -80,7 +80,7 @@ class RoleForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('role.messages.unexpected_error'));
         }
     }
 

@@ -36,18 +36,18 @@ class RoleRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'nom' => __('nom'),
-            'description' => __('description'),
+            'nom' => __('role.attributes.nom'),
+            'description' => __('role.attributes.description'),
         ];
     }
 
     public function messages(): array
     {
         return [
-            'nom.required' => __('The role nom is required.'),
-            'nom.min' => __('The role nom must be at least :min characters.'),
-            'nom.unique' => __('This role nom already exists.'),
-            'description.max' => __('The description may not be greater than :max characters.'),
+            'nom.required' => __('role.messages.nom_required'),
+            'nom.min' => __('role.messages.nom_min'),
+            'nom.unique' => __('role.messages.nom_unique'),
+            'description.max' => __('role.messages.description_max'),
         ];
     }
 }

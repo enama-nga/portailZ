@@ -64,7 +64,7 @@ class DataForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('data.messages.unexpected_error'));
         }
     }
 
@@ -75,10 +75,10 @@ class DataForm extends Component
             $data = Data::findOrFail($id);
             $data->delete();
 
-            $this->toastSuccess(__('Data deleted successfully.'));
+            $this->toastSuccess(__('data.messages.deleted_success'));
             $this->dispatch('refresh-table');
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('data.messages.unexpected_error'));
         }
     }
 
@@ -89,10 +89,10 @@ class DataForm extends Component
 
             if ($this->dataId) {
                 Data::findOrFail($this->dataId)->update($validated);
-                $this->toastSuccess(__('Data updated successfully.'));
+                $this->toastSuccess(__('data.messages.updated_success'));
             } else {
                 Data::create($validated);
-                $this->toastSuccess(__('Data created successfully.'));
+                $this->toastSuccess(__('data.messages.created_success'));
             }
 
             $this->close();
@@ -100,7 +100,7 @@ class DataForm extends Component
         } catch (ValidationException $e) {
             throw $e;
         } catch (Exception $e) {
-            $this->toastError(__('Error unexpected'));
+            $this->toastError(__('data.messages.unexpected_error'));
         }
     }
 
