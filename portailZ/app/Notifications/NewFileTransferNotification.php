@@ -3,52 +3,37 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class NewFileTransferNotification extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
-    public function __construct()
-    {
-        //
-    }
+    public function __construct(
+        public string $senderName,
+        public string $partnerName,
+        public int $filesCount,
+        public string $transferUrl
+    ) {}
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @return array<int, string>
-     */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     */
-    public function toMail(object $notifiable): MailMessage
-    {
-        return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
-    }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(object $notifiable): array
     {
+        // Traduit automatiquement selon la langue (1 = fr, 2 = en) de l'admin destinataire
+        $locale = ((int) ($notifiable->lang ?? 1)) === 2 ? 'en' : 'fr';
+
         return [
-            //
+            'title' => __('nav.new_deposit_notif_title', [], $locale),
+            'message' => __('nav.new_deposit_notif_message', [
+                'sender' => $this->senderName,
+                'partner' => $this->partnerName,
+                'count' => $this->filesCount,
+            ], $locale),
+            'url' => $this->transferUrl,
         ];
     }
 }

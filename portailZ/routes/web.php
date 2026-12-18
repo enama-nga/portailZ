@@ -8,15 +8,17 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PartenaireController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuditLogController;
 
 /*
 Route::get('/', function () {
     return view('welcome');
 }); */
 
- Route::post('/lang/switch', [LanguageController::class, 'switch'])->name('lang.switch');
+Route::post('/lang/switch', [LanguageController::class, 'switch'])->name('lang.switch');
 // Public / Guest Authentication Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -40,25 +42,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/data/{data}', [DataController::class, 'destroy'])->name('data.destroy');
     Route::get('/data/{data}/download', [DataController::class, 'download'])->name('data.download');
     Route::patch('/data/{data}/status', [DataController::class, 'updateStatus'])->name('data.status');
-
-    
-    // Cliquer sur une notification : la marque comme lue et redirige vers le transfert
-    Route::get('/notifications/{id}/read', function ($id) {
-        $notification = Auth::user()->notifications()->findOrFail($id);
-        $notification->markAsRead();
-        return redirect($notification->data['url'] ?? '/');
-    })->name('notifications.read');
-
-    // Tout marquer comme lu
-    Route::post('/notifications/mark-all-read', function () {
-        Auth::user()->unreadNotifications->markAsRead();
-        return back();
-    })->name('notifications.markAllRead');
+    Route::get('/notifications/{id}/read', [NotificationController::class, 'read'])->name('notifications.read');
+    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
     Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy.policy');
+     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
 });
-
-
-
-
-
-

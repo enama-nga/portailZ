@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DataTables\DataDataTable;
 use App\Models\Data;
 use App\Enums\DataStatus;
+use App\Models\AuditLog;
 use App\Models\Partenaire;
 use App\Models\Role;
 use App\Models\User;
@@ -44,7 +45,11 @@ class DataController extends Controller
             'fichiers.*'     => ['file', 'mimes:csv,txt,xlsx,xls,json', 'max:20480'],
         ]);
 
-        foreach ($request->file('fichiers') as $index => $file) {
+        $uploadedFiles = $request->file('fichiers', []);
+        $filesCount = count($uploadedFiles);
+        $createdDataList = [];
+
+        foreach ($uploadedFiles as $index => $file) {
             $path = $file->store('data_uploads', 'public');
 
             $lineCount = null;
@@ -56,7 +61,7 @@ class DataController extends Controller
             $baseRef = $validated['reference'] ?: 'DEP-' . date('Y') . '-' . strtoupper(Str::random(5));
             $ref = count($request->file('fichiers')) > 1 ? "{$baseRef}-" . ($index + 1) : $baseRef;
 
-            Data::create([
+            $createdData = Data::create([
                 'reference'      => $ref,
                 'titre'          => $validated['titre'] . ' - ' . pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME),
                 'description'    => $validated['description'] ?? null,
@@ -70,25 +75,32 @@ class DataController extends Controller
                 'statut'         => DataStatus::EN_ATTENTE->value,
                 'user_id'        => Auth::id(),
             ]);
+
+            $createdDataList[] = $createdData;
         }
 
-        $filesCount = count($request->file('files', []));
-        // Ou encore plus sûr avec hasFile :
-        $filesCount = $request->hasFile('files') ? count($request->file('files')) : 0;
-        $sender = Auth::user();
-        $senderStructure = $sender->partenaireName->nom ?? 'Structure inconnue';
+        // Déterminer le lien de destination :
+        // - Si 1 seul fichier déposé -> lien direct vers sa page de détail (data.show)
+        // - Si plusieurs fichiers déposés -> lien vers la liste des dépôts (data.index)
+        $targetUrl = count($createdDataList) === 1
+            ? route('data.show', $createdDataList[0])
+            : route('data.index');
 
-        // Récupérer les administrateurs (adaptez selon votre colonne : is_admin, role, etc.)
+        $sender = Auth::user();
+        $senderStructure = $sender->partenaireName->nom ?? __('data.create.not_defined');
+
         $admins = User::whereHas('roleName', function ($query) {
             $query->where('nom', 'admin');
         })->get();
 
-        Notification::send($admins, new NewFileTransferNotification(
-            $sender->name,
-            $senderStructure,
-            $filesCount,
-            route('data.index')
-        ));
+        if ($admins->isNotEmpty() && $filesCount > 0) {
+            Notification::send($admins, new NewFileTransferNotification(
+                senderName: $sender->name,
+                partnerName: $senderStructure,
+                filesCount: $filesCount,
+                transferUrl: $targetUrl
+            ));
+        }
 
 
 
@@ -126,13 +138,25 @@ class DataController extends Controller
             'titre'         => ['required', 'string', 'min:3', 'max:255'],
             'description'   => ['nullable', 'string', 'max:2000'],
             'periode'       => ['nullable', 'string', 'max:50'],
-            'partenaire_id' => ['required', 'integer', 'exists:partenaires,id'],
             'statut'        => ['required', Rule::enum(DataStatus::class)],
-            'motif_rejet'   => ['nullable', 'string', 'max:1000'],
+            'motif_rejet'   => [
+                Rule::requiredIf((string) $request->input('statut') === (string) DataStatus::REJETE->value),
+                'nullable',
+                'string',
+                'max:1000',
+            ],
             'fichier'       => ['nullable', 'file', 'mimes:csv,txt,xlsx,xls,json', 'max:20480'],
+
+        ], [
+            'motif_rejet.required' => __('data.messages.rejection_reason_required'),
         ]);
 
-        // Si un nouveau fichier est téléversé, on remplace l'ancien
+        // Si le statut n'est pas "Rejeté", on force motif_rejet à null
+        if ((string) $validated['statut'] !== (string) DataStatus::REJETE->value) {
+            $validated['motif_rejet'] = null;
+        }
+
+        // Si un nouveau fichier est importer, on remplace l'ancien
         if ($request->hasFile('fichier')) {
             Storage::disk('public')->delete($data->fichier_path);
             $file = $request->file('fichier');
@@ -168,6 +192,12 @@ class DataController extends Controller
         if (! Storage::disk('public')->exists($data->fichier_path)) {
             return back()->withErrors(['fichier' => __('data.messages.file_not_found')]);
         }
+
+        AuditLog::record(
+            action: 'downloaded',
+            model: $data,
+            description: "Téléchargement du fichier {$data->fichier_nom} ({$data->reference})"
+        );
 
         return Storage::disk('public')->download($data->fichier_path, $data->fichier_nom);
     }

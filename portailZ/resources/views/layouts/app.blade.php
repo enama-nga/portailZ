@@ -10,7 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 
-    <title>@yield('title',  __('main.default_title'))</title>
+    <title>@yield('title', __('main.default_title'))</title>
 
     @vite(['resources/css/app.css', 'resources/css/datatables.css', 'resources/js/app.js'])
     @livewireStyles
@@ -190,12 +190,24 @@
                         <span x-show="!collapsed" class="truncate">{{ __('main.roles') }}</span>
                     </a>
                 @endif
+                @if (Auth::user()->hasRole(['admin']))
+                <a href="{{ route('audit.index') }}" @class([
+                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                    'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('audit.*'),
+                    'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                        'audit.*'),
+                ]) title="{{ __('audit.menu') }}">
+                    <x-fas-history class="size-4 shrink-0" />
+                    <span x-show="!collapsed" class="truncate">{{ __('audit.menu') }}</span>
+                </a>
+
+                @endif
             </div>
 
             <!-- Indicateur de largeur en bas de la sidebar -->
             <div x-show="!collapsed"
                 class="p-3 border-t border-gray-100 dark:border-neutral-700 text-xs text-gray-400 text-center truncate">
-                 {{ __('main.footer_org') }}
+                {{ __('main.footer_org') }}
             </div>
 
             <!-- Poignée de redimensionnement (Drag Handle) sur la bordure droite -->

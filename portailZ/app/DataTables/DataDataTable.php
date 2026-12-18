@@ -57,23 +57,21 @@ class DataDataTable extends BaseDataTable
         $query = $model->newQuery()
             ->select(['id', 'reference', 'titre', 'fichier_nom', 'periode', 'statut', 'motif_rejet', 'partenaire_id', 'user_id', 'created_at']);
 
-        // Mode Page d'Accueil (Home) : uniquement tous les fichiers publiés
         if ($this->onlyPublished) {
-            return $query->where('statut', DataStatus::PUBLIE->value);
+            return $query->where('statut', DataStatus::PUBLIE->value)->orderByDesc('validated_at')->latest();
         }
 
         if ($user->hasRole('admin')) {
             // L'administrateur voit tous les dépôts sans restriction
-            return $query;
+            return $query->latest();;
         }
 
         if ($user->hasRole('manager')) {
-            // Le manager voit les dépôts créés par les utilisateurs ayant le même partenaire que lui
-            return $query->where('partenaire_id', $user->partenaire);
+            return $query->where('partenaire_id', $user->partenaire)->latest();;
         }
 
         // Le simple utilisateur ne voit que ses propres dépôts
-        return $query->where('user_id', $user->id);
+        return $query->where('user_id', $user->id)->latest();;
     }
 
     public function html(): HtmlBuilder

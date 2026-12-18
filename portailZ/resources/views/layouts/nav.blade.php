@@ -94,11 +94,12 @@
                     </a>
                 @endauth
 
-                <!-- Cloche de notification Preline UI -->
-                <div class="hs-dropdown [--placement:bottom-right] relative inline-flex">
-                    <button id="hs-dropdown-notification" type="button"
-                        class="relative size-10 inline-flex justify-center items-center gap-x-2 rounded-full border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none dark:bg-neutral-800 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-700">
-                        <!-- Icône Cloche -->
+                <!-- Cloche de notification autonome -->
+                <div id="notif-dropdown-wrapper" class="relative inline-flex">
+                    <button id="notif-dropdown-btn" type="button" onclick="toggleNotifMenu(event)"
+                        class="relative size-9 inline-flex justify-center items-center rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20 focus:outline-none transition-colors cursor-pointer"
+                        aria-label="{{ __('nav.notifications') }}">
+                        <!-- Icône Cloche (namespace SVG corrigé) -->
                         <svg class="shrink-0 size-4" xmlns="http://w3.org" width="24" height="24"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -106,30 +107,31 @@
                             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
                         </svg>
 
-                        <!-- Badge compteur (affiché uniquement s'il y a des notifications non lues) -->
+                        <!-- Badge compteur -->
                         @if (Auth::user()->unreadNotifications->count() > 0)
                             <span
-                                class="absolute top-0 end-0 inline-flex items-center py-0.5 px-1.5 rounded-full text-xs font-medium transform -translate-y-1/2 translate-x-1/2 bg-red-500 text-white">
+                                class="absolute -top-1.5 -end-1.5 inline-flex items-center py-0.5 px-1.5 rounded-full text-[11px] font-bold bg-red-500 text-white shadow-xs">
                                 {{ Auth::user()->unreadNotifications->count() }}
                             </span>
                         @endif
                     </button>
 
-                    <!-- Dropdown des notifications -->
-                    <div class="hs-dropdown-menu transition-[opacity,margin] duration hs-dropdown-open:opacity-100 opacity-0 hidden min-w-80 max-w-sm bg-white shadow-md rounded-xl border border-gray-200 mt-2 z-50 dark:bg-neutral-800 dark:border-neutral-700"
-                        aria-labelledby="hs-dropdown-notification">
+                    <!-- Dropdown des notifications (sans hs-dropdown-menu ni opacity-0) -->
+                    <div id="notif-menu-panel"
+                        class="hidden absolute right-0 top-full mt-2 min-w-80 max-w-sm bg-white shadow-lg rounded-xl border border-gray-200 z-50 dark:bg-neutral-800 dark:border-neutral-700"
+                        aria-labelledby="notif-dropdown-btn">
 
                         <!-- En-tête du dropdown -->
                         <div
                             class="px-4 py-3 border-b border-gray-200 dark:border-neutral-700 flex items-center justify-between">
                             <span class="text-sm font-semibold text-gray-800 dark:text-white">
-                                 {{ __('nav.notifications') }}
+                                {{ __('nav.notifications') }}
                             </span>
                             @if (Auth::user()->unreadNotifications->count() > 0)
                                 <form action="{{ route('notifications.markAllRead') }}" method="POST">
                                     @csrf
                                     <button type="submit"
-                                        class="text-xs text-blue-600 hover:underline dark:text-blue-400">
+                                        class="text-xs text-blue-600 hover:underline dark:text-blue-400 cursor-pointer">
                                         {{ __('nav.mark_all_read') }}
                                     </button>
                                 </form>
@@ -141,7 +143,7 @@
                             @forelse(Auth::user()->unreadNotifications as $notification)
                                 <a href="{{ route('notifications.read', $notification->id) }}"
                                     class="p-4 flex items-start gap-x-3 hover:bg-gray-50 dark:hover:bg-neutral-700/50 transition">
-                                    <span class="mt-1 size-2 shrink-0 rounded-full bg-blue-600"></span>
+                                    <span class="mt-1.5 size-2 shrink-0 rounded-full bg-blue-600"></span>
                                     <div class="grow">
                                         <p class="text-sm font-medium text-gray-800 dark:text-neutral-200">
                                             {{ $notification->data['title'] }}
@@ -162,9 +164,8 @@
                         </div>
 
                     </div>
-
-
                 </div>
+
                 <div class="ms-auto flex items-center gap-x-3">
                     <!-- Sélecteur de langue (1 = FR, 2 = EN) -->
                     <form action="{{ route('lang.switch') }}" method="POST"
@@ -180,7 +181,7 @@
                         </button>
                     </form>
 
-                
+
                 </div>
 
             </div>
@@ -208,3 +209,32 @@
         }
     });
 </script>
+<script>
+function toggleNotifMenu(event) {
+    event.stopPropagation();
+    document.getElementById('user-menu-panel')?.classList.add('hidden');
+    document.getElementById('user-menu-chevron')?.classList.remove('rotate-180');
+    document.getElementById('notif-menu-panel')?.classList.toggle('hidden');
+}
+
+function toggleUserMenu(event) {
+    event.stopPropagation();
+    document.getElementById('notif-menu-panel')?.classList.add('hidden');
+    document.getElementById('user-menu-panel')?.classList.toggle('hidden');
+    document.getElementById('user-menu-chevron')?.classList.toggle('rotate-180');
+}
+
+document.addEventListener('click', function (event) {
+    const notifWrapper = document.getElementById('notif-dropdown-wrapper');
+    const userWrapper = document.getElementById('user-dropdown-wrapper');
+
+    if (notifWrapper && !notifWrapper.contains(event.target)) {
+        document.getElementById('notif-menu-panel')?.classList.add('hidden');
+    }
+    if (userWrapper && !userWrapper.contains(event.target)) {
+        document.getElementById('user-menu-panel')?.classList.add('hidden');
+        document.getElementById('user-menu-chevron')?.classList.remove('rotate-180');
+    }
+});
+</script>
+

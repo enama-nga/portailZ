@@ -9,6 +9,11 @@ use Exception;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use App\Models\User;
+use App\Notifications\NewFileTransferNotification;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+
 
 class DataForm extends Component
 {
@@ -82,7 +87,7 @@ class DataForm extends Component
         }
     }
 
-    public function save(): void
+   /* public function save(): void
     {
         try {
             $validated = $this->validate();
@@ -92,6 +97,47 @@ class DataForm extends Component
                 $this->toastSuccess(__('data.messages.updated_success'));
             } else {
                 Data::create($validated);
+                
+                $this->toastSuccess(__('data.messages.created_success'));
+            }
+
+            $this->close();
+            $this->dispatch('refresh-table');
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (Exception $e) {
+            $this->toastError(__('data.messages.unexpected_error'));
+        }
+    }*/
+
+         public function save(): void
+    {
+        try {
+            $validated = $this->validate();
+
+            if ($this->dataId) {
+                Data::findOrFail($this->dataId)->update($validated);
+                $this->toastSuccess(__('data.messages.updated_success'));
+            } else {
+                $newData = Data::create($validated);
+
+                // Notifier les utilisateurs ayant le rôle "admin"
+                $sender = Auth::user();
+                $senderStructure = $sender->partenaireName->nom ?? __('data.create.not_defined');
+
+                $admins = User::whereHas('roleName', function ($query) {
+                    $query->where('nom', 'admin');
+                })->get();
+
+                if ($admins->isNotEmpty()) {
+                    Notification::send($admins, new NewFileTransferNotification(
+                        senderName: $sender->name,
+                        partnerName: $senderStructure,
+                        filesCount: 1,
+                        transferUrl: route('data.show', $newData)
+                    ));
+                }
+
                 $this->toastSuccess(__('data.messages.created_success'));
             }
 

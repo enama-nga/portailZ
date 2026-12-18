@@ -42,7 +42,7 @@
                                 @click="targetStatus = '{{ \App\Enums\DataStatus::PUBLIE->value }}'; statusModal = true"
                                 class="py-2 px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-lg bg-sky-600 text-white hover:bg-sky-700 shadow-2xs transition-colors cursor-pointer">
                                 <x-fas-globe class="size-3.5" />
-                                 {{ __('data.show.publish') }}
+                                {{ __('data.show.publish') }}
                             </button>
                         @endif
                     @endif
@@ -131,7 +131,8 @@
                     </div>
 
                     <div>
-                        <span class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.file_name') }}</span>
+                        <span
+                            class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.file_name') }}</span>
                         <p class="mt-1 font-medium text-emerald-700 dark:text-emerald-400 break-all">
                             {{ $data->fichier_nom }}</p>
                     </div>
@@ -161,7 +162,8 @@
 
                     @if ($data->validated_by)
                         <div>
-                            <span class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.processed_by') }}</span>
+                            <span
+                                class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.processed_by') }}</span>
                             <p class="mt-1 font-medium text-gray-900 dark:text-white">
                                 {{ $data->validatedBy?->name }} <span
                                     class="text-xs text-gray-400">({{ $data->validated_at?->format('d/m/Y H:i') }})</span>
@@ -170,9 +172,10 @@
                     @endif
 
                     <div class="sm:col-span-2 lg:col-span-3">
-                        <span class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.description') }}</span>
+                        <span
+                            class="block text-xs font-semibold uppercase text-gray-400">{{ __('data.show.description') }}</span>
                         <p class="mt-1 text-gray-700 dark:text-neutral-300 whitespace-pre-line">
-                            {{ $data->description ?:  __('data.show.no_description') }}</p>
+                            {{ $data->description ?: __('data.show.no_description') }}</p>
                     </div>
 
                     @if ($data->motif_rejet)
@@ -220,17 +223,47 @@
                 {{ __('data.show.edit_deposit_header') }}
             </div>
 
-            <form method="POST" action="{{ route('data.update', $data) }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('data.update', $data) }}" enctype="multipart/form-data"
+                x-data="{
+                    selectedStatus: '{{ (string) old('statut', $data->statut?->value) }}',
+                    rejectedValue: '{{ (string) \App\Enums\DataStatus::REJETE->value }}'
+                }">
                 @csrf
                 @method('PUT')
 
                 <div class="p-6 space-y-5">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <!-- Structure émettrice -->
+                        <div>
+                            <label for="data-sender_partenaire_id"
+                                class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
+                                {{ __('data.create.sender_org') }}
+                            </label>
+                            <input type="text" id="data-sender_partenaire_id"
+                                value="{{ $data->partenaireName->nom ?? __('data.create.not_defined') }}" disabled
+                                class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
+                        </div>
+
+                        <!-- Déposant -->
+                        <div>
+                            <label for="data-user_id"
+                                class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
+                                {{ __('data.create.uploaded_by') }}
+                            </label>
+                            <input type="text" id="data-user_id"
+                                value="{{ Auth::user()->name }} ({{ Auth::user()->email }})" disabled
+                                class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
+                        </div>
+
+                    </div>
                     <!-- Référence & Période -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
                             <label for="edit-reference"
                                 class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
-                                 {{ __('data.show.reference') }} <span class="text-red-600">*</span>
+                                {{ __('data.show.reference') }} <span class="text-red-600">*</span>
                             </label>
                             <input type="text" id="edit-reference" name="reference"
                                 value="{{ old('reference', $data->reference) }}" required
@@ -268,44 +301,41 @@
                         @enderror
                     </div>
 
-                    <!-- Partenaire & Statut -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="edit-partenaire"
-                                class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
-                                {{ __('data.show.partner') }} <span class="text-red-600">*</span>
-                            </label>
-                            <select id="edit-partenaire" name="partenaire_id" required
-                                class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
-                                @foreach ($partenaires as $partenaire)
-                                    <option value="{{ $partenaire->id }}" @selected(old('partenaire_id', $data->partenaire_id) == $partenaire->id)>
-                                        {{ $partenaire->nom }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('partenaire_id')
-                                <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="edit-statut"
-                                class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
-                                {{ __('data.show.deposit_status') }} <span class="text-red-600">*</span>
-                            </label>
-                            <select id="edit-statut" name="statut" required
-                                class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
-                                @foreach (\App\Enums\DataStatus::cases() as $statusCase)
-                                    <option value="{{ $statusCase->value }}" @selected(old('statut', $data->statut?->value) === $statusCase->value)>
-                                        {{ $statusCase->label() }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('statut')
-                                <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
+                    <!-- Statut -->
+                    <div>
+                        <label for="edit-statut" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                            {{ __('data.show.deposit_status') }} <span class="text-red-600">*</span>
+                        </label>
+                        <select id="edit-statut" name="statut" x-model="selectedStatus"
+                            @change="selectedStatus = $event.target.value" required
+                            class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
+                            @foreach (\App\Enums\DataStatus::cases() as $statusCase)
+                                <option value="{{ (string) $statusCase->value }}" @selected((string) old('statut', $data->statut?->value) === (string) $statusCase->value)>
+                                    {{ $statusCase->label() }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('statut')
+                            <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
                     </div>
+
+                    <!-- Motif de rejet (Visible UNIQUEMENT si statut === REJETE) -->
+                    <div id="edit-motif-wrapper" x-show="String(selectedStatus) === String(rejectedValue)" x-cloak
+                        @if ((string) old('statut', $data->statut?->value) !== (string) \App\Enums\DataStatus::REJETE->value) style="display: none;" @endif>
+                        <label for="edit-motif" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                            {{ __('data.show.rejection_reason') }} <span class="text-red-600">*</span>
+                        </label>
+                        <textarea id="edit-motif" name="motif_rejet" rows="2"
+                            :required="String(selectedStatus) === String(rejectedValue)"
+                            :disabled="String(selectedStatus) !== String(rejectedValue)"
+                            placeholder="{{ __('data.show.rejection_reason_placeholder') }}"
+                            class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">{{ old('motif_rejet', $data->motif_rejet) }}</textarea>
+                        @error('motif_rejet')
+                            <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
 
                     <!-- Remplacer le fichier -->
                     <div>
@@ -335,18 +365,7 @@
                         @enderror
                     </div>
 
-                    <!-- Motif de rejet / Observation -->
-                    <div>
-                        <label for="edit-motif" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
-                             {{ __('data.show.rejection_reason') }}
-                        </label>
-                        <textarea id="edit-motif" name="motif_rejet" rows="2"
-                            placeholder="{{ __('data.show.rejection_reason_placeholder') }}"
-                            class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">{{ old('motif_rejet', $data->motif_rejet) }}</textarea>
-                        @error('motif_rejet')
-                            <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
+                    
                 </div>
 
                 <!-- Pied du formulaire -->
@@ -418,7 +437,7 @@
                         <div x-show="targetStatus === '{{ \App\Enums\DataStatus::REJETE->value }}'">
                             <label for="modal-motif"
                                 class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">
-                                 {{ __('data.show.modal_rejection_reason_label') }} <span class="text-red-600">*</span>
+                                {{ __('data.show.modal_rejection_reason_label') }} <span class="text-red-600">*</span>
                             </label>
                             <textarea id="modal-motif" name="motif_rejet" rows="4"
                                 :required="targetStatus === '{{ \App\Enums\DataStatus::REJETE->value }}'"
