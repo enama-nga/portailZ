@@ -9,19 +9,17 @@ use Illuminate\View\View;
 
 class AuditLogController extends Controller
 {
+   
     public function index(Request $request): View
     {
-        // Restreindre l'accès aux administrateurs
         abort_unless(Auth::user()?->hasRole(['admin']), 403);
 
         $query = AuditLog::with('user')->latest();
 
-        // Filtre par type d'action (created, updated, deleted, downloaded, etc.)
         if ($request->filled('action')) {
             $query->where('action', $request->string('action'));
         }
 
-        // Recherche par description ou nom d'utilisateur
         if ($request->filled('search')) {
             $search = $request->string('search');
             $query->where(function ($q) use ($search) {
@@ -31,8 +29,12 @@ class AuditLogController extends Controller
             });
         }
 
-        $logs = $query->paginate(25)->withQueryString();
+        $perPage = in_array((int) $request->input('per_page'), [15, 25, 50, 100])
+            ? (int) $request->input('per_page')
+            : 15;
 
-        return view('audit.index', compact('logs'));
+        $logs = $query->paginate($perPage)->withQueryString();
+
+        return view('audit.index', compact('logs', 'perPage'));
     }
 }

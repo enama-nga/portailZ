@@ -58,6 +58,71 @@ class DataDataTable extends BaseDataTable
             ->select(['id', 'reference', 'titre', 'fichier_nom', 'periode', 'statut', 'motif_rejet', 'partenaire_id', 'user_id', 'created_at']);
 
         if ($this->onlyPublished) {
+            return $query->where('statut', DataStatus::PUBLIE->value)
+                ->orderByDesc('validated_at')
+                ->latest();
+        }
+
+        // Filtre AJAX par statut
+        if ($this->request()->filled('statut')) {
+            $query->where('statut', $this->request()->string('statut'));
+        }
+
+        if ($user->hasRole('admin')) {
+            return $query->latest();
+        }
+
+        if ($user->hasRole('manager')) {
+            return $query->where('partenaire_id', $user->partenaire)->latest();
+        }
+
+        return $query->where('user_id', $user->id)->latest();
+    }
+
+    public function html(): HtmlBuilder
+    {
+        $parameters = $this->defaultParameters();
+
+        if (! $this->onlyPublished) {
+            $optionsHtml = '<option value="">' . e(__('data.index.all_statuses')) . '</option>';
+            foreach (DataStatus::cases() as $statusCase) {
+                $optionsHtml .= '<option value="' . e($statusCase->value) . '">' . e($statusCase->label()) . '</option>';
+            }
+
+            $selectHtml = '<select id="dt-filter-statut" class="ms-2 py-1.5 px-3 border border-gray-300 rounded-lg text-sm bg-white text-gray-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-neutral-200">' . $optionsHtml . '</select>';
+
+            $parameters['initComplete'] = 'function () {
+                const api = this.api();
+                const filterContainer = $("#dataTable_filter, .dt-search").first();
+                const select = $(' . json_encode($selectHtml) . ');
+                if (filterContainer.length) {
+                    filterContainer.append(select);
+                }
+                select.on("change", function () {
+                    api.draw();
+                });
+            }';
+        }
+
+        return $this->builder()
+            ->setTableId('dataTable')
+            ->columns($this->getColumns())
+            ->minifiedAjax('', null, [
+                'statut' => '$("#dt-filter-statut").val()',
+            ])
+            ->orderBy(1)
+            ->parameters($parameters);
+    }
+
+
+
+    /* public function query(Data $model): QueryBuilder
+    {
+        $user = Auth::user();
+        $query = $model->newQuery()
+            ->select(['id', 'reference', 'titre', 'fichier_nom', 'periode', 'statut', 'motif_rejet', 'partenaire_id', 'user_id', 'created_at']);
+
+        if ($this->onlyPublished) {
             return $query->where('statut', DataStatus::PUBLIE->value)->orderByDesc('validated_at')->latest();
         }
 
@@ -82,7 +147,7 @@ class DataDataTable extends BaseDataTable
             ->minifiedAjax()
             ->orderBy(1)
             ->parameters($this->defaultParameters());
-    }
+    } */
 
     public function getColumns(): array
     {

@@ -13,11 +13,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 1. Seed roles and partenaires first so foreign keys exist
+        $this->call([
+            RoleSeeder::class,
+            PartenaireSeeder::class,
         ]);
+
+        // 2. Create the exact Franklin Eddy record safely
+        if (! User::where('email', 'franklin_eddy@ymail.com')->exists()) {
+            User::factory()->franklinEddy()->create();
+        }
     }
 }

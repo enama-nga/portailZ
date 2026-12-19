@@ -28,6 +28,8 @@ return [
     'index' => [
         'title' => 'Data',
         'subtitle' => 'Data deposits management',
+        'all_statuses' => 'All statuses',
+        'search_placeholder' => 'Search...',
         'confirm_deletion' => 'Confirm Deletion',
         'confirm_delete_record' => 'Are you sure you want to delete this record?',
         'confirm' => 'Confirm',

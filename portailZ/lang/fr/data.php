@@ -27,10 +27,12 @@ return [
     'index' => [
         'title' => 'Données',
         'subtitle' => 'Gestion des dépôts de données',
+        'all_statuses' => 'Tous les statuts',
+        'search_placeholder' => 'Rechercher...',
         'confirm_deletion' => 'Confirmer la suppression',
         'confirm_delete_record' => 'Êtes-vous sûr de vouloir supprimer cet enregistrement ?',
         'confirm' => 'Confirmer',
-    ],
+    ],    
 
     'show' => [
         'deposit_details' => 'Détails du dépôt',
