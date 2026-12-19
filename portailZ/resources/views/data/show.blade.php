@@ -20,7 +20,7 @@
                 class="flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-200 rounded-2xl px-5 py-3.5 shadow-2xs dark:bg-neutral-800 dark:border-neutral-700">
                 <!-- Groupe gauche : Workflow de validation / publication -->
                 <div class="flex flex-wrap items-center gap-2.5">
-                    @if (Auth::user()->hasRole(['admin', 'manager']))
+                    @if (Auth::user()->hasRole(['admin']))
                         @if ($data->statut === \App\Enums\DataStatus::EN_ATTENTE)
                             <button type="button"
                                 @click="targetStatus = '{{ \App\Enums\DataStatus::VALIDE->value }}'; statusModal = true"
@@ -253,7 +253,7 @@
                                 {{ __('data.create.uploaded_by') }}
                             </label>
                             <input type="text" id="data-user_id"
-                                value="{{ Auth::user()->name }} ({{ Auth::user()->email }})" disabled
+                                value="{{ $data->userName->name }}" disabled
                                 class="py-2.5 px-4 block w-full rounded-lg text-sm bg-gray-100 border border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400">
                         </div>
 

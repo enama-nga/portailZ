@@ -1,14 +1,13 @@
 import './bootstrap';
 import './toast-manager';
+import './jquery-setup.js';
+import 'datatables.net-dt';
 
-import $ from 'jquery';
 
-import DataTable from 'datatables.net-dt';
-window.DataTable = DataTable;
 import 'preline';
 
 
 import {HSSelect} from 'preline';
 window.HSSelect = HSSelect;
-window.$ = window.jQuery = $;
+
 

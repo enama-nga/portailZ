@@ -154,7 +154,7 @@
                         </a>
                     </div>
                 </div>
-                @if (Auth::user()->hasRole(['admin', 'manager']))
+                @if (Auth::user()->hasRole(['admin']))
                     <!-- Partenaires -->
                     <a href="{{ route('partenaires.index') }}" @class([
                         'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',

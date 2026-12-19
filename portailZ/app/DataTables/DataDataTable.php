@@ -8,6 +8,7 @@ use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use App\Enums\DataStatus;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class DataDataTable extends BaseDataTable
 {
@@ -17,7 +18,10 @@ class DataDataTable extends BaseDataTable
     {
         return (new EloquentDataTable($query))
             ->editColumn('reference', fn($row) => $row->reference ?? '')
-            ->editColumn('titre', fn($row) => $row->titre ?? '')
+            ->editColumn('titre', function ($row) {
+                $titre = $row->titre ?? '';
+                return '<span title="' . e($titre) . '">' . e(Str::limit($titre, 25, '...')) . '</span>';
+            })
             ->editColumn('fichier_nom', fn($row) => $row->fichier_nom ?? '')
             ->editColumn('periode', fn($row) => $row->periode ?? '')
             ->editColumn('statut', function ($row) {
@@ -46,7 +50,7 @@ class DataDataTable extends BaseDataTable
                             </a>
                         HTML;
             })
-            ->rawColumns(['action', 'statut'])
+            ->rawColumns(['action', 'statut', 'titre'])
             ->setRowId('id');
     }
 
@@ -55,7 +59,18 @@ class DataDataTable extends BaseDataTable
     {
         $user = Auth::user();
         $query = $model->newQuery()
-            ->select(['id', 'reference', 'titre', 'fichier_nom', 'periode', 'statut', 'motif_rejet', 'partenaire_id', 'user_id', 'created_at']);
+            ->select([
+                'id',
+                'reference',
+                'titre',
+                'fichier_nom',
+                'periode',
+                'statut',
+                'motif_rejet',
+                'partenaire_id',
+                'user_id',
+                'created_at'
+            ]);
 
         if ($this->onlyPublished) {
             return $query->where('statut', DataStatus::PUBLIE->value)
@@ -63,9 +78,13 @@ class DataDataTable extends BaseDataTable
                 ->latest();
         }
 
-        // Filtre AJAX par statut
-        if ($this->request()->filled('statut')) {
-            $query->where('statut', $this->request()->string('statut'));
+        // Applique le filtre uniquement lors des appels AJAX et si un statut précis est choisi
+        if ($this->request()->ajax() && $this->request()->filled('statut')) {
+            $statut = trim((string) $this->request()->input('statut'));
+
+            if (!in_array(strtolower($statut), ['', 'all', 'tous', 'tout', 'null', 'undefined', '*'])) {
+                $query->where('statut', $statut);
+            }
         }
 
         if ($user->hasRole('admin')) {
@@ -73,11 +92,13 @@ class DataDataTable extends BaseDataTable
         }
 
         if ($user->hasRole('manager')) {
-            return $query->where('partenaire_id', $user->partenaire)->latest();
+            // Vérifiez si c'est $user->partenaire_id ou $user->partenaire
+            return $query->where('partenaire_id', $user->partenaire_id ?? $user->partenaire)->latest();
         }
 
         return $query->where('user_id', $user->id)->latest();
     }
+
 
     public function html(): HtmlBuilder
     {
