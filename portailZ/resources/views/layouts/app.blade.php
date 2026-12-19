@@ -50,7 +50,7 @@
     @mousemove.window="doResize($event)" @mouseup.window="stopResize()">
 
     <!-- Barre de navigation supérieure -->
-    <header class="sticky top-0 z-30">
+    <header class="sticky top-0 z-50">
         @include('layouts.nav')
     </header>
 
@@ -189,19 +189,31 @@
                         <x-fas-user-shield class="size-4 shrink-0" />
                         <span x-show="!collapsed" class="truncate">{{ __('main.roles') }}</span>
                     </a>
-                @endif
-                @if (Auth::user()->hasRole(['admin']))
-                <a href="{{ route('audit.index') }}" @class([
-                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                    'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('audit.*'),
-                    'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
-                        'audit.*'),
-                ]) title="{{ __('audit.menu') }}">
-                    <x-fas-history class="size-4 shrink-0" />
-                    <span x-show="!collapsed" class="truncate">{{ __('audit.menu') }}</span>
-                </a>
 
+
+                    <a href="{{ route('dashboard') }}" @class([
+                        'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                        'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('dashboard'),
+                        'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                            'dashboard'),
+                    ])
+                        title="{{ __('dashboard.menu') }}">
+                        <x-fas-chart-pie class="size-4 shrink-0" />
+                        <span x-show="!collapsed" class="truncate">{{ __('dashboard.menu') }}</span>
+                    </a>
+
+                    <a href="{{ route('audit.index') }}" @class([
+                        'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                        'bg-emerald-700 text-white shadow-2xs' => request()->routeIs('audit.*'),
+                        'text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-300 dark:hover:bg-neutral-700' => !request()->routeIs(
+                            'audit.*'),
+                    ]) title="{{ __('audit.menu') }}">
+                        <x-fas-history class="size-4 shrink-0" />
+                        <span x-show="!collapsed" class="truncate">{{ __('audit.menu') }}</span>
+                    </a>
                 @endif
+
+
             </div>
 
             <!-- Indicateur de largeur en bas de la sidebar -->
