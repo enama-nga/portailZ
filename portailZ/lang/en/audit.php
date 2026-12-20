@@ -18,7 +18,16 @@ return [
         'deleted' => 'Deleted',
         'downloaded' => 'Downloaded',
         'login' => 'Login',
+        'contact' => 'Contact message'
+
     ],
+    'filter' => [
+        'date_from' => 'From',
+        'date_to' => 'To',
+        'export_csv' => 'Export (CSV)',
+        'reset' => 'Reset',
+    ],
+    
     'system' => 'System',
     'view_changes' => 'View changes',
     'old_values' => 'Old values',

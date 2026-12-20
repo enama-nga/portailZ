@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 
 /*
 Route::get('/', function () {
@@ -48,8 +49,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
     Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy.policy');
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
+    Route::get('/audit-logs/export', [AuditLogController::class, 'export'])->name('audit.export');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+    Route::get('/preferences', [ProfileController::class, 'edit'])->name('profile.preferences');
+    Route::put('/preferences', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/preferences/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });

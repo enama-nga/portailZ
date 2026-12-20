@@ -50,86 +50,124 @@ class DataDataTable extends BaseDataTable
                             </a>
                         HTML;
             })
+            ->editColumn('titre', function (Data $data) {
+                $html = '<div class="font-medium text-gray-900 dark:text-white">' . e($data->titre) . '</div>';
+                $keyword = trim((string) $this->request()->input('adv_keyword', ''));
+
+                if ($keyword !== '' && $data->contenu_indexe && mb_stripos($data->contenu_indexe, $keyword) !== false) {
+                    $pos = mb_stripos($data->contenu_indexe, $keyword);
+                    $start = max(0, $pos - 40);
+                    $snippet = mb_substr($data->contenu_indexe, $start, 110);
+                    $badge = e(__('data.filter.match_in_content_badge'));
+
+                    $html .= '<div class="mt-1 text-xs text-emerald-700 dark:text-emerald-400">'
+                        . '<span class="inline-block px-1.5 py-0.5 me-1 rounded bg-emerald-50 dark:bg-emerald-900/40 font-semibold">' . $badge . '</span>'
+                        . '<span class="text-gray-500 italic">...' . e($snippet) . '...</span>'
+                        . '</div>';
+                }
+
+                return $html;
+            })
             ->rawColumns(['action', 'statut', 'titre'])
             ->setRowId('id');
     }
 
 
-    public function query(Data $model): QueryBuilder
+        public function query(Data $model): QueryBuilder
     {
         $user = Auth::user();
+        $req = $this->request();
+
+        // Vérifie la propriété PHP OU le paramètre envoyé par la requête AJAX
+        $isPublishedOnly = $this->onlyPublished || $req->boolean('only_published');
+
         $query = $model->newQuery()
             ->select([
-                'id',
-                'reference',
-                'titre',
-                'fichier_nom',
-                'periode',
-                'statut',
-                'motif_rejet',
-                'partenaire_id',
-                'user_id',
-                'created_at'
+                'id', 'reference', 'titre', 'fichier_nom', 'extension',
+                'periode', 'statut', 'motif_rejet', 'partenaire_id',
+                'user_id', 'contenu_indexe', 'validated_at', 'created_at'
             ]);
 
-        if ($this->onlyPublished) {
-            return $query->where('statut', DataStatus::PUBLIE->value)
-                ->orderByDesc('validated_at')
-                ->latest();
+        // 1. Restrictions par rôle / mode publié
+        if ($isPublishedOnly) {
+            $query->where('statut', DataStatus::PUBLIE->value);
+        } elseif ($user && $user->hasRole('manager')) {
+            $query->where('partenaire_id', $user->partenaire);
+        } elseif ($user && ! $user->hasRole('admin')) {
+            $query->where('user_id', $user->id);
         }
 
-        // Applique le filtre uniquement lors des appels AJAX et si un statut précis est choisi
-        if ($this->request()->ajax() && $this->request()->filled('statut')) {
-            $statut = trim((string) $this->request()->input('statut'));
+        // 2. Filtre mot-clé (Métadonnées + Contenu interne des fichiers)
+        if ($req->filled('adv_keyword')) {
+            $kw = trim((string) $req->input('adv_keyword'));
+            $includeContent = $req->boolean('adv_in_content', true);
 
-            if (!in_array(strtolower($statut), ['', 'all', 'tous', 'tout', 'null', 'undefined', '*'])) {
-                $query->where('statut', $statut);
-            }
+            $query->where(function ($q) use ($kw, $includeContent) {
+                $q->where('reference', 'like', "%{$kw}%")
+                  ->orWhere('titre', 'like', "%{$kw}%")
+                  ->orWhere('description', 'like', "%{$kw}%")
+                  ->orWhere('fichier_nom', 'like', "%{$kw}%");
+
+                if ($includeContent) {
+                    $q->orWhere('contenu_indexe', 'like', "%{$kw}%");
+                }
+            });
         }
 
-        if ($user->hasRole('admin')) {
-            return $query->latest();
+        // 3. Filtres multicritères
+        if (! $isPublishedOnly && $req->filled('adv_statut')) {
+            $query->where('statut', $req->input('adv_statut'));
         }
 
-        if ($user->hasRole('manager')) {
-            // Vérifiez si c'est $user->partenaire_id ou $user->partenaire
-            return $query->where('partenaire_id', $user->partenaire_id ?? $user->partenaire)->latest();
+        if ($req->filled('adv_partenaire')) {
+            $query->where('partenaire_id', $req->input('adv_partenaire'));
         }
 
-        return $query->where('user_id', $user->id)->latest();
+        if ($req->filled('adv_extension')) {
+            $query->where('extension', strtolower((string) $req->input('adv_extension')));
+        }
+
+        if ($req->filled('adv_periode')) {
+            $query->where('periode', 'like', '%' . $req->input('adv_periode') . '%');
+        }
+
+        if ($req->filled('adv_date_from')) {
+            $query->whereDate('created_at', '>=', $req->input('adv_date_from'));
+        }
+
+        if ($req->filled('adv_date_to')) {
+            $query->whereDate('created_at', '<=', $req->input('adv_date_to'));
+        }
+
+        return $isPublishedOnly
+            ? $query->orderByDesc('validated_at')->latest()
+            : $query->latest();
     }
-
 
     public function html(): HtmlBuilder
     {
-        $parameters = $this->defaultParameters();
-
-        if (! $this->onlyPublished) {
-            $optionsHtml = '<option value="">' . e(__('data.index.all_statuses')) . '</option>';
-            foreach (DataStatus::cases() as $statusCase) {
-                $optionsHtml .= '<option value="' . e($statusCase->value) . '">' . e($statusCase->label()) . '</option>';
-            }
-
-            $selectHtml = '<select id="dt-filter-statut" class="ms-2 py-1.5 px-3 border border-gray-300 rounded-lg text-sm bg-white text-gray-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-neutral-200">' . $optionsHtml . '</select>';
-
-            $parameters['initComplete'] = 'function () {
-                const api = this.api();
-                const filterContainer = $("#dataTable_filter, .dt-search").first();
-                const select = $(' . json_encode($selectHtml) . ');
-                if (filterContainer.length) {
-                    filterContainer.append(select);
-                }
-                select.on("change", function () {
-                    api.draw();
-                });
-            }';
-        }
+        $parameters = array_merge($this->defaultParameters(), [
+            'layout' => [
+                'topStart' => null,                      // Retire le sélecteur en haut à gauche
+                'topEnd' => null,                        // Retire la recherche native en haut à droite
+                'bottomStart' => ['pageLength', 'info'], // Place le sélecteur et les infos en bas à gauche
+                'bottomEnd' => 'paging',                 // Place la pagination en bas à droite
+            ],
+        ]);
 
         return $this->builder()
             ->setTableId('dataTable')
             ->columns($this->getColumns())
             ->minifiedAjax('', null, [
-                'statut' => '$("#dt-filter-statut").val()',
+                'only_published' => $this->onlyPublished ? '1' : '0',
+                'adv_keyword'    => '$("#adv-keyword").val()',
+                'adv_in_content' => '$("#adv-in-content").is(":checked") ? 1 : 0',
+                'adv_statut'     => '$("#adv-statut").val()',
+                'adv_partenaire' => '$("#adv-partenaire").val()',
+                'adv_extension'  => '$("#adv-extension").val()',
+                'adv_periode'    => '$("#adv-periode").val()',
+                'adv_date_from'  => '$("#adv-date-from").val()',
+                'adv_date_to'    => '$("#adv-date-to").val()',
             ])
             ->orderBy(1)
             ->parameters($parameters);

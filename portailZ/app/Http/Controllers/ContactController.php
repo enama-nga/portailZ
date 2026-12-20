@@ -18,7 +18,8 @@ class ContactController extends Controller
     }
 
     public function store(Request $request): RedirectResponse
-    {
+    {    
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:150'],
             'email' => ['required', 'email', 'max:150'],
