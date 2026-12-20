@@ -7,7 +7,7 @@ return [
     'back_home' => 'Back to home',
 
     'info' => [
-        'title' => 'NIS Cameroon Contact Details',
+        'title' => 'INS Cameroon Contact Details',
         'address_label' => 'Address',
         'address_value' => 'National Institute of Statistics, Yaoundé, Cameroon',
         'email_label' => 'Email',
