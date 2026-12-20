@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use App\Notifications\NewFileTransferNotification;
 use Illuminate\Support\Facades\Notification;
+use App\Services\FileContentExtractor;
 
 class DataController extends Controller
 {
@@ -48,9 +49,11 @@ class DataController extends Controller
         $uploadedFiles = $request->file('fichiers', []);
         $filesCount = count($uploadedFiles);
         $createdDataList = [];
+        
 
         foreach ($uploadedFiles as $index => $file) {
             $path = $file->store('data_uploads', 'public');
+            $extractedContent = FileContentExtractor::extract($file);
 
             $lineCount = null;
             if (in_array(strtolower($file->getClientOriginalExtension()), ['csv', 'txt'])) {
@@ -74,6 +77,7 @@ class DataController extends Controller
                 'nombre_lignes'  => $lineCount,
                 'statut'         => DataStatus::EN_ATTENTE->value,
                 'user_id'        => Auth::id(),
+                'contenu_indexe' => $extractedContent,
             ]);
 
             $createdDataList[] = $createdData;
@@ -160,6 +164,7 @@ class DataController extends Controller
         if ($request->hasFile('fichier')) {
             Storage::disk('public')->delete($data->fichier_path);
             $file = $request->file('fichier');
+            $extractedContent = FileContentExtractor::extract($file);
 
             $lineCount = null;
             if (in_array(strtolower($file->getClientOriginalExtension()), ['csv', 'txt'])) {
@@ -172,6 +177,7 @@ class DataController extends Controller
             $validated['fichier_taille'] = $file->getSize();
             $validated['extension'] = strtolower($file->getClientOriginalExtension());
             $validated['nombre_lignes'] = $lineCount;
+            $validated['contenu_indexe'] = $extractedContent;
         }
 
         // Enregistre le validateur si le statut change vers Validé / Rejeté / Publié
