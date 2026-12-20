@@ -57,11 +57,11 @@
                                 </div>
 
                                 <!-- Lien vers les préférences -->
-                                <a href="#"
+                                <a href="{{ route('profile.preferences') }}"
                                     class="flex items-center gap-x-2.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:hover:text-white">
-                                    <svg class="shrink-0 size-4 text-gray-500 dark:text-neutral-400" xmlns="http://w3.org"
-                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    <svg class="shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
                                         <path
                                             d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
@@ -210,31 +210,30 @@
     });
 </script>
 <script>
-function toggleNotifMenu(event) {
-    event.stopPropagation();
-    document.getElementById('user-menu-panel')?.classList.add('hidden');
-    document.getElementById('user-menu-chevron')?.classList.remove('rotate-180');
-    document.getElementById('notif-menu-panel')?.classList.toggle('hidden');
-}
-
-function toggleUserMenu(event) {
-    event.stopPropagation();
-    document.getElementById('notif-menu-panel')?.classList.add('hidden');
-    document.getElementById('user-menu-panel')?.classList.toggle('hidden');
-    document.getElementById('user-menu-chevron')?.classList.toggle('rotate-180');
-}
-
-document.addEventListener('click', function (event) {
-    const notifWrapper = document.getElementById('notif-dropdown-wrapper');
-    const userWrapper = document.getElementById('user-dropdown-wrapper');
-
-    if (notifWrapper && !notifWrapper.contains(event.target)) {
-        document.getElementById('notif-menu-panel')?.classList.add('hidden');
-    }
-    if (userWrapper && !userWrapper.contains(event.target)) {
+    function toggleNotifMenu(event) {
+        event.stopPropagation();
         document.getElementById('user-menu-panel')?.classList.add('hidden');
         document.getElementById('user-menu-chevron')?.classList.remove('rotate-180');
+        document.getElementById('notif-menu-panel')?.classList.toggle('hidden');
     }
-});
-</script>
 
+    function toggleUserMenu(event) {
+        event.stopPropagation();
+        document.getElementById('notif-menu-panel')?.classList.add('hidden');
+        document.getElementById('user-menu-panel')?.classList.toggle('hidden');
+        document.getElementById('user-menu-chevron')?.classList.toggle('rotate-180');
+    }
+
+    document.addEventListener('click', function(event) {
+        const notifWrapper = document.getElementById('notif-dropdown-wrapper');
+        const userWrapper = document.getElementById('user-dropdown-wrapper');
+
+        if (notifWrapper && !notifWrapper.contains(event.target)) {
+            document.getElementById('notif-menu-panel')?.classList.add('hidden');
+        }
+        if (userWrapper && !userWrapper.contains(event.target)) {
+            document.getElementById('user-menu-panel')?.classList.add('hidden');
+            document.getElementById('user-menu-chevron')?.classList.remove('rotate-180');
+        }
+    });
+</script>

@@ -18,6 +18,13 @@ return [
         'deleted' => 'Suppression',
         'downloaded' => 'Téléchargement',
         'login' => 'Connexion',
+        'contact' => 'Message de contact',
+    ],
+    'filter' => [
+        'date_from' => 'Du',
+        'date_to' => 'Au',
+        'export_csv' => 'Exporter (CSV)',
+        'reset' => 'Réinitialiser',
     ],
     'system' => 'Système',
     'view_changes' => 'Voir les modifications',

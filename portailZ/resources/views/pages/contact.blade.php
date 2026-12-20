@@ -7,13 +7,15 @@
 
         {{-- Message de confirmation --}}
         @if (session('success'))
-            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2.5 dark:bg-emerald-900/30 dark:border-emerald-800 dark:text-emerald-200">
+            <div
+                class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center gap-2.5 dark:bg-emerald-900/30 dark:border-emerald-800 dark:text-emerald-200">
                 <x-fas-check-circle class="size-4 text-emerald-600 shrink-0" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
-        <div class="bg-white border border-gray-200 rounded-2xl shadow-2xs dark:bg-neutral-800 dark:border-neutral-700 overflow-hidden">
+        <div
+            class="bg-white border border-gray-200 rounded-2xl shadow-2xs dark:bg-neutral-800 dark:border-neutral-700 overflow-hidden">
             {{-- En-tête vert INS Cameroun --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 px-6 bg-emerald-700 text-white">
                 <div class="flex items-start gap-3">
@@ -40,32 +42,41 @@
 
                     <div class="space-y-4 text-sm">
                         <div class="flex items-start gap-3">
-                            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
+                            <span
+                                class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
                                 <x-fas-map-marker-alt class="size-4" />
                             </span>
                             <div>
-                                <p class="text-xs font-semibold uppercase text-gray-400">{{ __('contact.info.address_label') }}</p>
-                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.address_value') }}</p>
+                                <p class="text-xs font-semibold uppercase text-gray-400">
+                                    {{ __('contact.info.address_label') }}</p>
+                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.address_value') }}
+                                </p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3">
-                            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
+                            <span
+                                class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
                                 <x-fas-envelope class="size-4" />
                             </span>
                             <div>
-                                <p class="text-xs font-semibold uppercase text-gray-400">{{ __('contact.info.email_label') }}</p>
-                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.email_value') }}</p>
+                                <p class="text-xs font-semibold uppercase text-gray-400">
+                                    {{ __('contact.info.email_label') }}</p>
+                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.email_value') }}
+                                </p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3">
-                            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
+                            <span
+                                class="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 shrink-0">
                                 <x-fas-clock class="size-4" />
                             </span>
                             <div>
-                                <p class="text-xs font-semibold uppercase text-gray-400">{{ __('contact.info.hours_label') }}</p>
-                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.hours_value') }}</p>
+                                <p class="text-xs font-semibold uppercase text-gray-400">
+                                    {{ __('contact.info.hours_label') }}</p>
+                                <p class="text-gray-700 dark:text-neutral-300 mt-0.5">{{ __('contact.info.hours_value') }}
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -73,19 +84,25 @@
 
                 {{-- Colonne droite : Formulaire --}}
                 <div class="lg:col-span-2">
-                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-5" x-data="{ submitting: false }" @submit="submitting = true">
+                    <form method="POST" action="{{ route('contact.store') }}" class="space-y-5" x-data="{ submitting: false }"
+                        @submit="submitting = true">
                         @csrf
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <!-- Nom complet -->
                             <div>
-                                <label for="contact-name" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                                <label for="contact-name"
+                                    class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
                                     {{ __('contact.form.name') }} <span class="text-red-600">*</span>
                                 </label>
                                 <input type="text" id="contact-name" name="name"
-                                    value="{{ old('name', Auth::user()?->name) }}" required
-                                    placeholder="{{ __('contact.form.name_placeholder') }}"
-                                    class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
+                                    value="{{ Auth::check() ? Auth::user()->name : old('name') }}" @readonly(Auth::check())
+                                    required placeholder="{{ __('contact.form.name_placeholder') }}"
+                                    @class([
+                                        'py-2.5 px-4 block w-full border rounded-lg text-sm',
+                                        'bg-gray-100 border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400' => Auth::check(),
+                                        'bg-white border-gray-300 text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white' => !Auth::check(),
+                                    ])>
                                 @error('name')
                                     <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
                                 @enderror
@@ -93,13 +110,18 @@
 
                             <!-- Email -->
                             <div>
-                                <label for="contact-email" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                                <label for="contact-email"
+                                    class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
                                     {{ __('contact.form.email') }} <span class="text-red-600">*</span>
                                 </label>
                                 <input type="email" id="contact-email" name="email"
-                                    value="{{ old('email', Auth::user()?->email) }}" required
-                                    placeholder="{{ __('contact.form.email_placeholder') }}"
-                                    class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
+                                    value="{{ Auth::check() ? Auth::user()->email : old('email') }}" @readonly(Auth::check())
+                                    required placeholder="{{ __('contact.form.email_placeholder') }}"
+                                    @class([
+                                        'py-2.5 px-4 block w-full border rounded-lg text-sm',
+                                        'bg-gray-100 border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400' => Auth::check(),
+                                        'bg-white border-gray-300 text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white' => !Auth::check(),
+                                    ])>
                                 @error('email')
                                     <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
                                 @enderror
@@ -109,13 +131,18 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <!-- Organisation -->
                             <div>
-                                <label for="contact-org" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                                <label for="contact-org"
+                                    class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
                                     {{ __('contact.form.organization') }}
                                 </label>
                                 <input type="text" id="contact-org" name="organization"
-                                    value="{{ old('organization', Auth::user()?->partenaireName?->nom) }}"
-                                    placeholder="{{ __('contact.form.organization_placeholder') }}"
-                                    class="py-2.5 px-4 block w-full border border-gray-300 rounded-lg text-sm bg-white text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white">
+                                    value="{{ Auth::check() ? Auth::user()->partenaireName?->nom ?? __('data.create.not_defined') : old('organization') }}"
+                                    @readonly(Auth::check()) placeholder="{{ __('contact.form.organization_placeholder') }}"
+                                    @class([
+                                        'py-2.5 px-4 block w-full border rounded-lg text-sm',
+                                        'bg-gray-100 border-gray-300 text-gray-600 cursor-not-allowed dark:bg-neutral-900/60 dark:border-neutral-700 dark:text-neutral-400' => Auth::check(),
+                                        'bg-white border-gray-300 text-gray-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:bg-neutral-900 dark:border-neutral-600 dark:text-white' => !Auth::check(),
+                                    ])>
                                 @error('organization')
                                     <p class="text-xs font-medium text-red-600 mt-1">{{ $message }}</p>
                                 @enderror
@@ -123,7 +150,8 @@
 
                             <!-- Sujet -->
                             <div>
-                                <label for="contact-subject" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                                <label for="contact-subject"
+                                    class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
                                     {{ __('contact.form.subject') }} <span class="text-red-600">*</span>
                                 </label>
                                 <select id="contact-subject" name="subject" required
@@ -141,9 +169,10 @@
                             </div>
                         </div>
 
-                         <!-- Message -->
+                        <!-- Message -->
                         <div>
-                            <label for="contact-message" class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
+                            <label for="contact-message"
+                                class="block text-sm font-semibold mb-1.5 text-gray-800 dark:text-white">
                                 {{ __('contact.form.message') }} <span class="text-red-600">*</span>
                             </label>
                             <textarea id="contact-message" name="message" rows="5" required
